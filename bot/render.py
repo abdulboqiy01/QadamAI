@@ -4,12 +4,14 @@ import asyncio
 import hashlib
 import os
 from contextlib import asynccontextmanager, suppress
-from secrets import compare_digest
+from pathlib import Path
+from secrets import compare_digest, token_urlsafe
 from urllib.parse import urlsplit
 
 from aiogram import Bot
 from aiogram.types import Update
 from fastapi import BackgroundTasks, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
 from app.core.config import settings
@@ -19,12 +21,15 @@ from bot.main import build_dispatcher, configure_bot
 
 PATH = "/telegram/webhook"
 api_lifespan = app.router.lifespan_context
+web = Path(__file__).resolve().parents[1] / "web"
+if web.is_dir():
+    app.mount("/miniapp", StaticFiles(directory=web, html=True), name="miniapp")
 
 
 @asynccontextmanager
 async def lifespan(application):
     origin = os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/")
-    secret = os.getenv("TELEGRAM_WEBHOOK_SECRET", "")
+    secret = os.getenv("TELEGRAM_WEBHOOK_SECRET") or token_urlsafe(32)
     url = urlsplit(origin)
     if url.scheme != "https" or not url.hostname or url.path or url.query or url.fragment:
         raise RuntimeError("RENDER_EXTERNAL_URL must be an HTTPS origin")
@@ -35,6 +40,8 @@ async def lifespan(application):
     async with api_lifespan(application), Bot(settings.telegram_bot_token) as bot:
         dp = build_dispatcher()
         application.state.telegram = (bot, dp, token, {})
+        if web.is_dir() and not settings.webapp_url:
+            settings.webapp_url = origin + "/miniapp/"
         await configure_bot(bot)
         await bot.set_webhook(
             url=origin + PATH,

@@ -1,9 +1,11 @@
 from unittest.mock import AsyncMock, Mock
 
 import httpx
+import pytest
 
 
-async def test_render_webhook(monkeypatch):
+@pytest.mark.parametrize("generated", [True, False])
+async def test_render_webhook(monkeypatch, generated):
     from bot import render
 
     from app.db import session
@@ -18,7 +20,10 @@ async def test_render_webhook(monkeypatch):
     monkeypatch.setattr(render, "run_loop", AsyncMock())
     monkeypatch.setattr(session, "wait_for_db", AsyncMock())
     monkeypatch.setenv("RENDER_EXTERNAL_URL", "https://test.invalid")
-    monkeypatch.setenv("TELEGRAM_WEBHOOK_SECRET", "x" * 40)
+    if generated:
+        monkeypatch.delenv("TELEGRAM_WEBHOOK_SECRET", raising=False)
+    else:
+        monkeypatch.setenv("TELEGRAM_WEBHOOK_SECRET", "x" * 40)
     async with render.app.router.lifespan_context(render.app):
         config = bot.set_webhook.call_args.kwargs
         assert config["url"] == "https://test.invalid/telegram/webhook"
