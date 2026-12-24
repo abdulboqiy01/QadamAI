@@ -2,13 +2,13 @@
 
 ## Если Render уже ищет Dockerfile
 
-Используйте существующий Web Service на тарифе Free. Выберите ветку `render-setup`, оставьте Root Directory и Docker Command пустыми, Dockerfile Path — `./Dockerfile`, Docker Build Context — `.`, Health Check Path — `/health`. В Environment нужны `TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`, `DATABASE_URL`. Остановите локальный polling перед запуском. Выберите Manual Deploy → Deploy latest commit. Не запускайте параллельно Blueprint.
+Используйте существующий Web Service на тарифе Free. Выберите ветку `main`, оставьте Root Directory и Docker Command пустыми, Dockerfile Path — `./Dockerfile`, Docker Build Context — `.`, Health Check Path — `/health`. В Environment нужны `TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`, `DATABASE_URL`. Остановите локальный polling перед запуском. Выберите Manual Deploy → Deploy latest commit. Не запускайте параллельно Blueprint.
 
 Один контейнер обслуживает API, Telegram webhook, напоминания и Mini App на `/miniapp/`. Адрес берётся из `RENDER_EXTERNAL_URL`, который задаёт Render. Оставьте `WEBAPP_URL` пустым для встроенного сайта. Без `TELEGRAM_WEBHOOK_SECRET` процесс создаёт случайный секрет при запуске и регистрирует его в Telegram. Запускайте один процесс. Ограничения сна Free действуют и здесь.
 
 ## Альтернатива для нового сервиса без Docker
 
-Ветка `render-setup`. Два сервиса, без платных воркеров, новой базы, дисков и автоматических миграций. Используйте бесплатный рабочий план, проверьте итоговую стоимость перед подтверждением. Не подключайте платные дополнения или перерасход. Лимиты Gemini и Neon считаются отдельно.
+Ветка `main`. Два сервиса, без платных воркеров, новой базы, дисков и автоматических миграций. Используйте бесплатный рабочий план, проверьте итоговую стоимость перед подтверждением. Не подключайте платные дополнения или перерасход. Лимиты Gemini и Neon считаются отдельно.
 
 | Сервис | Root Directory | Build Command | Start / Publish |
 |---|---|---|---|
@@ -22,7 +22,7 @@
 ## Запуск
 
 1. Проверьте схему Neon по разделу ниже. Перед первым запуском остановите локальный `python -m bot.main` и другие копии polling. После регистрации webhook polling не работает. Не запускайте старый платный Blueprint.
-2. Render → New → Blueprint → `abdulboqiy01/QadamAI` → `render-setup` → `render.yaml`. Проверьте Free для API и Static Site для React. Если видите платные сервисы, не подтверждайте. Автодеплой отключён, но первый запуск происходит при создании. Вручную можно создать сервисы по таблице вместо Blueprint.
+2. Render → New → Blueprint → `abdulboqiy01/QadamAI` → `main` → `render.yaml`. Проверьте Free для API и Static Site для React. Если видите платные сервисы, не подтверждайте. Автодеплой отключён, но первый запуск происходит при создании. Вручную можно создать сервисы по таблице вместо Blueprint.
 3. Задайте только веб-сервису `DATABASE_URL` (существующий pooled Neon), `TELEGRAM_BOT_TOKEN` и `GEMINI_API_KEY`. Не раскрывайте их фронтенду. Blueprint генерирует `TELEGRAM_WEBHOOK_SECRET`, при ручной настройке задайте отдельный случайный секрет минимум 32 символа. Render сам задаёт `RENDER_EXTERNAL_URL` и `PORT`. В Blueprint установлены `APP_ENV` в режиме production, `PYTHON_VERSION` 3.14.5 и `NODE_VERSION` 24.14.0. Health Check Path — `/health`. Не задавайте pre-deploy команду.
 4. После Live проверьте `/health` и `/health/ready` (200), `/v1/me` без подписи (401), затем `/start` и обычный вопрос в чате. Регистрация webhook выполняется автоматически без удаления ожидающих обновлений.
 5. Скопируйте HTTPS origin API из Dashboard в `VITE_API_BASE_URL` статического сайта без `/api` или `/v1` и пересоберите сайт. Первая сборка без адреса использует локальный прокси, которого на Static Site нет. Rewrite `/*` → `/index.html` указан в Blueprint.

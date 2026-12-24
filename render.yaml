@@ -3,7 +3,7 @@
 services:
   - type: web
     name: qadamai-api
-    branch: render-setup
+    branch: main
     runtime: python
     plan: free
     autoDeployTrigger: "off"
@@ -27,7 +27,7 @@ services:
 
   - type: web
     name: qadamai-frontend
-    branch: render-setup
+    branch: main
     runtime: static
     rootDir: frontend
     autoDeployTrigger: "off"
