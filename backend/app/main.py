@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.exc import TimeoutError as PoolTimeout
 
@@ -116,5 +116,9 @@ async def ready():
 
 
 @app.get("/")
-async def root():
+async def root(request: Request):
+    # Older Telegram launch links target /. Keep launch parameters on the original URL.
+    index = getattr(request.app.state, "miniapp_index", None)
+    if index is not None:
+        return FileResponse(index, media_type="text/html", headers={"Cache-Control": "no-store"})
     return {"name": "QadamAI"}

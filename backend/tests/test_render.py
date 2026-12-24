@@ -45,3 +45,23 @@ async def test_render_webhook(monkeypatch, generated):
                 assert r.status_code == 200
             dp.feed_update.assert_awaited_once()
     bot.delete_webhook.assert_not_called()
+
+
+async def test_legacy_telegram_root(tmp_path, monkeypatch):
+    from bot.render import app
+
+    index = tmp_path / "index.html"
+    index.write_text('<script src="/miniapp/assets/app.js"></script>', encoding="utf-8")
+    monkeypatch.setattr(app, "state", type(app.state)())
+    app.state.miniapp_index = index
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app), base_url="https://test.invalid"
+    ) as client:
+        response = await client.get("/?startapp=test")
+        assert response.status_code == 200
+        assert response.headers["content-type"].startswith("text/html")
+        assert response.headers["cache-control"] == "no-store"
+        assert "/miniapp/assets/app.js" in response.text
+        assert (await client.get("/health")).json()["status"] == "ok"
+        app.state.miniapp_index = None
+        assert (await client.get("/")).json() == {"name": "QadamAI"}

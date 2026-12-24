@@ -22,7 +22,8 @@ from bot.main import build_dispatcher, configure_bot
 PATH = "/telegram/webhook"
 api_lifespan = app.router.lifespan_context
 web = Path(__file__).resolve().parents[1] / "web"
-if web.is_dir():
+if (web / "index.html").is_file():
+    app.state.miniapp_index = web / "index.html"
     app.mount("/miniapp", StaticFiles(directory=web, html=True), name="miniapp")
 
 
