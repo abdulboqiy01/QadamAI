@@ -2,11 +2,12 @@
 
 [Инструкция и порядок переноса](RENDER_DEPLOYMENT.md) · [Blueprint](../render.yaml)
 
-- Подготовлены FastAPI Web Service, два Python Background Worker для polling и напоминаний, Static Site React/Vite. Без новой БД, Docker и автоматического применения миграций.
+- Подготовлены один Free Web Service (FastAPI, webhook Telegram и напоминания) и Static Site React/Vite. Без новой БД, Docker и автоматического применения миграций.
 - Windows, Python 3.14.5. Пройдены compileall, pip check и проверочная установка пакета из ./backend в отдельный каталог с имеющимися зависимостями. Импортированы app, bot.main и app.workers.reminders. Локальная вершина Alembic по команде heads — 0003. Текущая ревизия production в рамках этой проверки не запрашивалась.
 - Запущен локальный Uvicorn в производственном режиме с имитацией session.ping. Проверены HTTP 200 на /health и /health/ready, 503 при моделировании отказа БД, 401 на /v1/me без авторизации, 404 на /docs и CORS preflight с заголовком Telegram.
-- pytest — 76 пройдено, 20 пропущено, 7 предупреждений SDK. TEST_DATABASE_URL отключён. Для Telegram и Gemini использованы заглушки и локальный тестовый сервер.
+- pytest — 77 пройдено, 20 пропущено, 7 предупреждений SDK. TEST_DATABASE_URL отключён. Для Telegram и Gemini использованы заглушки и локальный тестовый сервер.
 - Node 24.14.0, npm 11.13.0. В frontend прошли npm ci и npm run build с локальным URL API. TypeScript и Vite собрали dist/index.html и ресурсы. Для Render нужна повторная сборка с реальным адресом.
+- Webhook проверен с имитацией Telegram и БД. Проверены регистрация, отклонение неверного секрета и некорректного тела, повтор update_id и сохранение webhook при остановке. При сне Render напоминания задерживаются.
 - render.yaml проверен локально по опубликованной JSON-схеме Render. Это не проверка прав, доступных тарифов или запуска на Render.
 - Рабочая БД и .env не изменялись. Реальный перенос polling, выкладка в Render, проверка Web App внутри Telegram и облачной доставки напоминаний пока не выполнялись.
 

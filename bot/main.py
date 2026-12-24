@@ -41,6 +41,23 @@ def build_dispatcher() -> Dispatcher:
     return dp
 
 
+async def configure_bot(bot: Bot) -> None:
+    for language, index in ((None, 2), ("uz", 0), ("ru", 1), ("en", 2)):
+        await bot.set_my_commands(
+            [BotCommand(command=c, description=d[index]) for c, d in COMMANDS.items()],
+            language_code=language,
+        )
+
+    if settings.webapp_ready:
+        await bot.set_chat_menu_button(
+            menu_button=MenuButtonWebApp(
+                text="QadamAI", web_app=WebAppInfo(url=settings.webapp_url)
+            )
+        )
+    else:
+        await bot.set_chat_menu_button(menu_button=MenuButtonCommands())
+
+
 async def main() -> None:
     setup_logging(settings.log_level)
     if not settings.telegram_bot_token:
@@ -48,20 +65,7 @@ async def main() -> None:
     await session.wait_for_db()
     bot = Bot(settings.telegram_bot_token)
     try:
-        for language, index in ((None, 2), ("uz", 0), ("ru", 1), ("en", 2)):
-            await bot.set_my_commands(
-                [BotCommand(command=c, description=d[index]) for c, d in COMMANDS.items()],
-                language_code=language,
-            )
-
-        if settings.webapp_ready:
-            await bot.set_chat_menu_button(
-                menu_button=MenuButtonWebApp(
-                    text="QadamAI", web_app=WebAppInfo(url=settings.webapp_url)
-                )
-            )
-        else:
-            await bot.set_chat_menu_button(menu_button=MenuButtonCommands())
+        await configure_bot(bot)
         await build_dispatcher().start_polling(bot)
     finally:
         await bot.session.close()

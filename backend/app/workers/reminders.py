@@ -161,6 +161,14 @@ async def main() -> None:
         raise RuntimeError("TELEGRAM_BOT_TOKEN не задан")
     await session.wait_for_db()
     bot = Bot(settings.telegram_bot_token)
+    try:
+        await run_loop(bot)
+    finally:
+        await bot.session.close()
+        await session.dispose()
+
+
+async def run_loop(bot: Bot) -> None:
     waker = Waker()
     failures = 0
     try:
@@ -177,8 +185,6 @@ async def main() -> None:
             await waker.wait(delay)
     finally:
         await waker.close()
-        await bot.session.close()
-        await session.dispose()
 
 
 if __name__ == "__main__":
