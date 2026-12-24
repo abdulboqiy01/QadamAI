@@ -40,7 +40,7 @@ async def lifespan(application):
     async with api_lifespan(application), Bot(settings.telegram_bot_token) as bot:
         dp = build_dispatcher()
         application.state.telegram = (bot, dp, token, {})
-        if web.is_dir() and not settings.webapp_url:
+        if web.is_dir() and settings.webapp_url.strip().rstrip("/") in ("", origin):
             settings.webapp_url = origin + "/miniapp/"
         await configure_bot(bot)
         await bot.set_webhook(

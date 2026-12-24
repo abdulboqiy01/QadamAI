@@ -20,11 +20,17 @@ async def test_render_webhook(monkeypatch, generated):
     monkeypatch.setattr(render, "run_loop", AsyncMock())
     monkeypatch.setattr(session, "wait_for_db", AsyncMock())
     monkeypatch.setenv("RENDER_EXTERNAL_URL", "https://test.invalid")
+    monkeypatch.setattr(render, "web", Mock(is_dir=Mock(return_value=True)))
+    monkeypatch.setattr(render.settings, "webapp_url",
+                        "https://test.invalid/" if generated else "https://external.invalid")
     if generated:
         monkeypatch.delenv("TELEGRAM_WEBHOOK_SECRET", raising=False)
     else:
         monkeypatch.setenv("TELEGRAM_WEBHOOK_SECRET", "x" * 40)
     async with render.app.router.lifespan_context(render.app):
+        menu = bot.set_chat_menu_button.call_args.kwargs["menu_button"]
+        expected = "https://test.invalid/miniapp/" if generated else "https://external.invalid"
+        assert menu.web_app.url == expected
         config = bot.set_webhook.call_args.kwargs
         assert config["url"] == "https://test.invalid/telegram/webhook"
         assert not config["drop_pending_updates"]
