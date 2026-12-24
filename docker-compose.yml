@@ -1,0 +1,83 @@
+# PostgreSQL здесь нет: база — внешний Neon (DATABASE_URL в .env).
+x-backend: &backend
+  build: ./backend
+  image: qadamai-backend
+  env_file: .env
+  environment:
+    REDIS_URL: redis://redis:6379/0
+  restart: unless-stopped
+
+services:
+  migrate:
+    <<: *backend
+    command: alembic upgrade head
+    restart: "no"
+
+  api:
+    <<: *backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  worker:
+    <<: *backend
+    command: python -m app.workers.reminders
+    healthcheck:
+      disable: true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  bot:
+    build:
+      context: .
+      dockerfile: bot/Dockerfile
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
+
+  # Только счётчики ограничения частоты, поэтому без диска
+  redis:
+    image: redis:7-alpine
+    command: redis-server --save "" --appendonly no
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # HTTPS на VPS: docker compose --profile https up -d --build
+  caddy:
+    image: caddy:2-alpine
+    profiles: [https]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    command: caddy reverse-proxy --from ${DOMAIN:-localhost} --to web:80
+    volumes:
+      - caddy_data:/data
+    depends_on:
+      - web
+
+volumes:
+  caddy_data:
