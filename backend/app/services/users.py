@@ -18,6 +18,8 @@ async def get_or_create_user(db: AsyncSession, telegram_user: dict) -> User:
             telegram_id=telegram_user["id"],
             display_name=name or None,
             language=normalize_language(telegram_user.get("language_code")),
+            onboarded=False,
+            language_mode="auto",
             timezone=settings.default_timezone,
             memory_consent=False,
         ).on_conflict_do_nothing(index_elements=["telegram_id"]))

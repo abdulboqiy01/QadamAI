@@ -1,3 +1,5 @@
+import { dict } from "../i18n";
+import type { Lang } from "../types";
 import { useEffect, useState, useRef } from "react";
 import {
   House,
@@ -91,27 +93,41 @@ function Logo() {
     </strong>
   );
 }
-function Card({ c, p, open }: { c: Course; p?: Profile; open: () => void }) {
+function Card({
+  c,
+  p,
+  open,
+  lang = "ru",
+}: {
+  lang?: Lang;
+  c: Course;
+  p?: Profile;
+  open: () => void;
+}) {
+  const words = dict[lang];
   const pct = Math.round((complete(c, p) * 100) / c.lessons.length);
   return (
     <button className={"course " + c.id} onClick={open}>
       <div className="flex">
         <Stamp id={c.id} />
-        <span className="tag">{p?.enrolled[c.id] ? pct + "%" : "С нуля"}</span>
+        <span className="tag">
+          {p?.enrolled[c.id] ? pct + "%" : words.courseNew}
+        </span>
       </div>
       <h2>{c.title}</h2>
       <small>{c.description}</small>
       <div className="meta">
         <BookOpen />
-        {c.lessons.length} ур. <Clock3 />≈ {c.lessons.length * 6} мин
+        {c.lessons.length} {words.courseLesson} <Clock3 />≈{" "}
+        {c.lessons.length * 6} {words.courseMinutes}
       </div>
       {p?.enrolled[c.id] && <Bar value={pct} />}
       <strong>
         {pct === 100
-          ? "Повторить"
+          ? words.courseReview
           : p?.enrolled[c.id]
-            ? "Продолжить"
-            : "Начать"}{" "}
+            ? words.courseContinue
+            : words.courseStart}{" "}
         <ArrowRight size={16} />
       </strong>
     </button>
@@ -170,6 +186,7 @@ export function CatalogPreview({ message }: { message: string }) {
   );
 }
 type Screen =
+  | "mine"
   | "home"
   | "courses"
   | "path"
@@ -187,7 +204,24 @@ export default function Academy() {
     const [items, p] = await Promise.all([courses(), profile()]);
     return { items, p };
   });
-  const [screen, show] = useState<Screen>("home"),
+  const entry = new URLSearchParams(location.search).get("qadam");
+  const [screen, show] = useState<Screen>(() => {
+      switch (entry) {
+        case "courses":
+        case "mentor":
+          return "mine";
+        case "explore":
+          return "courses";
+        case "badges":
+          return "badges";
+        case "profile":
+        case "goal":
+        case "notifications":
+          return "profile";
+        default:
+          return "home";
+      }
+    }),
     [course, choose] = useState(""),
     [lid, pick] = useState(""),
     [level, setLevel] = useState(1);
@@ -218,6 +252,26 @@ export default function Academy() {
     btn.onClick(back);
     return () => btn.offClick(back);
   }, [screen]);
+  const launched = useRef(false);
+  const [mentor, setMentor] = useState(entry === "mentor");
+  useEffect(() => {
+    if (!load.data || launched.current) return;
+    launched.current = true;
+    const { items, p } = load.data;
+    if (entry === "mentor") {
+      const course =
+        items.find((x) => x.id === p.active && p.enrolled[x.id]) ||
+        items.find((x) => p.enrolled[x.id]);
+      if (course) {
+        const lesson = nextLesson(course, p) || course.lessons[0];
+        choose(course.id);
+        pick(lesson.id);
+        show("lesson");
+      }
+    } else if (entry === "goal" || entry === "notifications") {
+      document.getElementById(entry)?.scrollIntoView({ block: "center" });
+    }
+  }, [load.data, entry]);
   if (load.error)
     return (
       <main className="academy">
@@ -313,7 +367,7 @@ export default function Academy() {
   const cards = (xs: Course[]) => (
     <div className="cards">
       {xs.map((x) => (
-        <Card key={x.id} c={x} p={p} open={() => select(x)} />
+        <Card lang={lang} key={x.id} c={x} p={p} open={() => select(x)} />
       ))}
     </div>
   );
@@ -341,7 +395,7 @@ export default function Academy() {
           <Logo />
         ) : (
           <button className="back" onClick={back}>
-            <ChevronLeft /> Назад
+            <ChevronLeft /> {t("navBack")}
           </button>
         )}
         <div className="lineup">
@@ -453,10 +507,23 @@ export default function Academy() {
             </button>
           </>
         )}
+        {screen === "mine" && (
+          <>
+            <h1>{t("myCourses")}</h1>
+            {active.length ? (
+              cards(active)
+            ) : (
+              <p>{mentor ? t("mentorIntro") : t("noCourses")}</p>
+            )}
+            <button onClick={() => move("courses")}>
+              {t("exploreCourses")}
+            </button>
+          </>
+        )}
         {screen === "courses" && (
           <>
-            <h1>Все курсы</h1>
-            <p>Занимайся в своём темпе. Можно выбрать несколько направлений.</p>
+            <h1>{labels[lang][1]}</h1>
+            <p>{t("courseIntro")}</p>
             {cards(items)}
           </>
         )}
@@ -681,6 +748,8 @@ export default function Academy() {
         {screen === "lesson" && l && (
           <Player
             key={l.id}
+            mentor={mentor}
+            onMentorOpened={() => setMentor(false)}
             {...{ c, l, p, action, busy }}
             exit={() => move("path")}
             next={next && next.id !== l.id ? () => play(next) : undefined}
@@ -690,7 +759,7 @@ export default function Academy() {
           <>
             <div className="banner">
               <div>
-                <h1>Награды</h1>
+                <h1>{labels[lang][3]}</h1>
                 <p>
                   {p.badges.length} из {p.achievements.length} открыто
                 </p>
@@ -757,8 +826,9 @@ export default function Academy() {
                 Серия: {p.streak} · Рекорд: {p.longest}
               </small>
               <label>
-                Уроков в день
+                {t("dailyLessons")}
                 <select
+                  id="goal"
                   value={p.goal}
                   onChange={(e) => action("goal", { level: +e.target.value })}
                 >
@@ -773,12 +843,13 @@ export default function Academy() {
                 <input
                   type="checkbox"
                   disabled={busy}
+                  id="notifications"
                   checked={!!p.notify}
                   onChange={(e) =>
                     action("notify", { value: e.target.checked ? "yes" : "no" })
                   }
                 />
-                Награды в Telegram
+                {t("telegramAwards")}
               </label>
               <button
                 className="soft"

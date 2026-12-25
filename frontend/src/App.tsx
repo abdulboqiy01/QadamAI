@@ -46,7 +46,11 @@ export default function App() {
 function Authorized() {
   const boot = useLoad(async () => Promise.all([api.me(), api.assistants()]));
   const [updated, setUser] = useState<User>();
-  const [stack, setStack] = useState<Route[]>([{ name: "home" }]);
+  const [stack, setStack] = useState<Route[]>(() =>
+    new URLSearchParams(location.search).get("qadam") === "settings"
+      ? [{ name: "home" }, { name: "settings" }]
+      : [{ name: "home" }],
+  );
   const route = stack[stack.length - 1];
 
   const back = useCallback(

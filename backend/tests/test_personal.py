@@ -29,10 +29,10 @@ def test_startup():
 @pytest.mark.parametrize("lang", ["uz", "ru", "en"])
 async def test_onboarding(lang):
     db = AsyncMock()
-    user = SimpleNamespace(language="ru", onboarded=False)
+    user = SimpleNamespace(language="ru", language_mode="auto", onboarded=False)
     msg = AsyncMock(reply_to_message=None)
     await start.start(msg, db, user)
-    assert len(msg.answer.call_args.kwargs["reply_markup"].inline_keyboard) == 2
+    assert len(msg.answer.call_args.kwargs["reply_markup"].inline_keyboard) == 3
     cb = SimpleNamespace(message=msg, data="lang:" + lang, answer=AsyncMock())
     await start.set_language(cb, db, user)
     assert user.onboarded and user.language_mode == lang

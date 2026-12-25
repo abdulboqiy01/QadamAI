@@ -9,8 +9,9 @@ from app.services.ai_service import get_ai_service
 from app.services.errors import ServiceError, not_found
 from bot.handlers import planning, start
 from bot.handlers.memory import show
-from bot.keyboards import MENU, button, markup
+from bot.keyboards import ACTIONS, MENU, app_button, button, markup
 from bot.services.dialog import processing, split_message
+from bot.services.navigation import learning_summary
 from bot.services.texts import t
 
 
@@ -46,7 +47,7 @@ async def browse(message, db, user, kind, page=0, query=""):
         else:
             rows.append([button(item.content, f"read:{item.id}"), button("✖️", f"unsave:{item.id}")])
     if len(items) > 10 and not query:
-        rows.append([button("→", f"{kind}:{page + 1}")])
+        rows.append([button(t("next_page", user.language), f"{kind}:{page + 1}")])
     title = t(kind, user.language)
     if not rows:
         title += "\n" + t("empty", user.language)
@@ -59,7 +60,11 @@ async def menu(message, db, user, command: CommandObject | None = None):
     if command:
         key = command.command
     else:
-        key = next(k for k in MENU if message.text in [t(k, lang) for lang in ("en", "ru", "uz")])
+        key = ACTIONS[message.text]
+    if key == "learn":
+        return await start.open_app(message, user)
+    if key in MENU and key != "settings":
+        return await learning_summary(message, db, user, key)
     if key in ("history", "favorites"):
         await browse(message, db, user, key, query=(command.args or "").strip() if command else "")
     elif key in ("settings", "weekly"):
@@ -67,10 +72,21 @@ async def menu(message, db, user, command: CommandObject | None = None):
             f"{user.display_name or 'QadamAI'} · {user.language} · {user.timezone}\n"
             + t("profile", user.language),
             reply_markup=markup(
-                [button("🌐 /language", "prefs:lang"), button("🧠 /memory", "prefs:memory")],
+                [
+                    button(t("lang_label", user.language), "prefs:lang"),
+                    button(t("memory_label", user.language), "prefs:memory"),
+                ],
                 [
                     button("✅ " + t("weekly", user.language), "weekly:on"),
-                    button("✖️", "weekly:off"),
+                    button(t("weekly_off", user.language), "weekly:off"),
+                ],
+                *[
+                    row
+                    for row in (
+                        app_button(user.language, "notifications", "notify_label"),
+                        app_button(user.language, "settings", "account_label"),
+                    )
+                    if row
                 ],
             ),
         )
@@ -184,9 +200,7 @@ async def edit(message, db, user, command):
 def create_router():
     router = Router()
     router.message.register(menu, Command("weekly", "settings", "history", "favorites", "goals"))
-    router.message.register(
-        menu, F.text.in_({t(k, lang) for k in MENU for lang in ("uz", "ru", "en")})
-    )
+    router.message.register(menu, F.text.in_(set(ACTIONS)))
     router.message.register(edit, Command("editmemory", "editreminder", "revise"))
     router.callback_query.register(
         action,

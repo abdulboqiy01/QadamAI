@@ -1,5 +1,6 @@
 from uuid import UUID
 
+from aiogram.exceptions import TelegramAPIError
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -33,8 +34,9 @@ async def me(user: User = Depends(current_user)):
 
 
 @router.patch("/me", response_model=UserOut)
-async def patch_me(payload: UserPatch, user: User = Depends(current_user),
+async def patch_me(payload: UserPatch, request: Request, user: User = Depends(current_user),
                    db: AsyncSession = Depends(get_db)):
+    previous_language = user.language
     changes = payload.model_dump(exclude_none=True)
     for key, value in changes.items():
         setattr(user, key, value)
@@ -42,6 +44,20 @@ async def patch_me(payload: UserPatch, user: User = Depends(current_user),
         user.language = payload.language_mode
         user.onboarded = True
     await db.commit()
+    channel = getattr(request.app.state, "telegram", None)
+    if channel and user.language != previous_language:
+        # Telegram replaces a reply keyboard only when a new message is sent.
+        from bot.keyboards import main_menu
+        from bot.services.texts import t
+
+        try:
+            await channel[0].send_message(
+                user.telegram_id, t("saved", user.language),
+                reply_markup=main_menu(user.language), disable_notification=True,
+            )
+        except TelegramAPIError:
+            # The saved preference still applies if the bot is blocked.
+            pass
     return user
 
 

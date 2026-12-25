@@ -37,6 +37,44 @@ REWARDS = {
 }
 
 
+def badge_names(lang):
+    if lang == "ru":
+        return BADGES
+    if lang == "uz":
+        return [
+            "Birinchi dars",
+            "Xatosiz",
+            "100 XP",
+            "500 XP",
+            "Yetti kun",
+            "Bir oy mashq",
+            "Birinchi kurs",
+            "Python’da ilk qadamlar",
+            "Sikllar ustasi",
+            "Xatolarni tuzatish",
+            "So‘z boyligi",
+            "Himoyachi",
+            "Interfeys yaratuvchi",
+            "Birinchi loyiha",
+        ]
+    return [
+        "First lesson",
+        "Flawless",
+        "100 XP",
+        "500 XP",
+        "Seven days",
+        "Month of practice",
+        "First course",
+        "First steps in Python",
+        "Loop master",
+        "Debugger",
+        "Vocabulary",
+        "Defender",
+        "Interface builder",
+        "First project",
+    ]
+
+
 def fresh():
     return dict(
         enrolled={},

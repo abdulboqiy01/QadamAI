@@ -33,9 +33,9 @@ export default function Settings() {
           <select value={user.language_mode} disabled={busy}
             onChange={(e) => update({ language_mode: e.target.value as User["language_mode"] })}>
             <option value="auto">{t("auto")}</option>
-            <option value="uz">O'zbekcha</option>
-            <option value="ru">Русский</option>
-            <option value="en">English</option>
+            <option value="uz">🇺🇿 O‘zbekcha</option>
+            <option value="ru">🇷🇺 Русский</option>
+            <option value="en">🇬🇧 English</option>
           </select>
         </label>
         <label>{t("timezone")}

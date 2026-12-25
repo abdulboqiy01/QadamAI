@@ -1,6 +1,32 @@
 """Тексты бота: (uz, ru, en)."""
 
 TEXTS = {
+    'courses': ('📚 Mening kurslarim', '📚 Мои курсы', '📚 My Courses'),
+    'progress': ('📊 Mening natijalarim', '📊 Мой прогресс', '📊 My Progress'),
+    'my_profile': ('👤 Mening profilim', '👤 Мой профиль', '👤 My Profile'),
+    'goal': ('🎯 Kunlik maqsadim', '🎯 Моя цель', '🎯 My Goal'),
+    'badges': ('🏆 Yutuqlar', '🏆 Достижения', '🏆 Achievements'),
+    'mentor': ('🤖 AI ustoz', '🤖 AI-наставник', '🤖 AI Mentor'),
+    'streak': ('🔥 O‘qish seriyam', '🔥 Моя серия', '🔥 My Streak'),
+    'explore': ('Kurslarni ko‘rish', 'Посмотреть курсы', 'Explore courses'),
+    'empty_courses': ('Hali kurs tanlamadingiz.', 'Вы ещё не выбрали курс.', 'You haven’t enrolled in any courses yet.'),
+    'stats': ('{xp} XP · Daraja {level}', '{xp} XP · Уровень {level}', '{xp} XP · Level {level}'),
+    'lessons_done': ('Tugallangan darslar', 'Завершено уроков', 'Lessons completed'),
+    'joined': ('Ro‘yxatdan o‘tgan sana', 'Дата регистрации', 'Joined'),
+    'lang_label': ('🌐 Til', '🌐 Язык', '🌐 Language'),
+    'memory_label': ('🧠 Xotira', '🧠 Память', '🧠 Memory'),
+    'account_label': ('Hisob sozlamalari', 'Настройки аккаунта', 'Account settings'),
+    'notify_label': ('🔔 Bildirishnomalar', '🔔 Уведомления', '🔔 Notifications'),
+    'series': ('Hozir: {current} kun · Rekord: {best} kun', 'Сейчас: {current} дн. · Рекорд: {best} дн.', 'Current: {current} days · Best: {best} days'),
+    'goal_today': ('Bugungi darslar: {count}/{goal}', 'Уроков сегодня: {count}/{goal}', 'Lessons today: {count}/{goal}'),
+    'goal_edit': ('Maqsadni o‘zgartirish', 'Изменить цель', 'Manage goal'),
+    'goal_ok': ('✅ Bajarildi', '✅ Выполнено', '✅ Complete'),
+    'goal_more': ('Qoldi: {n}', 'Осталось: {n}', 'Remaining: {n}'),
+    'unlocked': ('Ochildi', 'Открыто', 'Unlocked'),
+    'next_page': ('Keyingi →', 'Далее →', 'Next →'),
+    'weekly_off': ('Hisobotni o‘chirish', 'Отключить отчёт', 'Disable report'),
+    'course_english': ('Ingliz tili', 'Английский язык', 'English'),
+    'course_security': ('Kiberxavfsizlik', 'Кибербезопасность', 'Cybersecurity'),
     'weekly': ('Haftalik hisobot · Du 09:00','Отчёт за неделю · Пн 09:00','Weekly report · Mon 09:00'),
     'extra': ('Savolni fayl izohida yoki faylga javob sifatida yozing.', 'Задайте вопрос в подписи или ответьте на сообщение с файлом.', 'Ask in the caption or reply directly to the uploaded file.'),
     'confirm_delete': ('O‘chirishni tasdiqlang', 'Подтвердите удаление', 'Confirm deletion'),
@@ -19,7 +45,53 @@ TEXTS = {
     'new': ('💬 Yangi suhbat', '💬 Новый чат', '💬 New Chat'),
     'forming': ('✨ Javob tayyorlayapti...', '✨ Формирует ответ...', '✨ Preparing your answer...'),
     'typing': ('⌨️ Yozyapti...', '⌨️ Печатает...', '⌨️ Typing...'),
-    'welcome': ('Assalomu alaykum! Men QadamAI. Savol yozing, fayl yuboring yoki maqsadingizni ayting.', 'Здравствуйте! Я QadamAI. Задайте вопрос, пришлите файл или расскажите о своей цели.', 'Welcome to QadamAI. Ask a question, upload a file or tell me what you want to achieve.'),
+    'first_language': (
+        '🌍 QadamAI’ga xush kelibsiz!\n\nDavom etish uchun tilni tanlang.',
+        '🌍 Добро пожаловать в QadamAI!\n\nВыберите язык, чтобы продолжить.',
+        '🌍 Welcome to QadamAI!\n\nChoose your preferred language to continue.',
+    ),
+    'learn': ('🚀 O‘qishni boshlash', '🚀 Открыть обучение', '🚀 Open Learning'),
+    'welcome': (
+        '''🌍 QadamAI’ga xush kelibsiz!
+
+Men QadamAI — sun’iy intellekt yordamida bilim olishingizga ko‘maklashadigan shaxsiy ustozingizman. Darajangizni aniqlang va o‘zingizga mos darsdan boshlang.
+
+Yo‘nalishni tanlang:
+🐍 Python — ilk dasturingizni yozing va kodni ishga tushiring.
+🌐 Frontend — HTML, CSS va JavaScript yordamida veb-sahifalar yarating.
+🇬🇧 Ingliz tili — yangi so‘zlarni o‘rganing va muloqotda qo‘llang.
+🛡 Kiberxavfsizlik — firibgarlikni aniqlashni va hisoblaringizni himoya qilishni o‘rganing.
+
+Qisqa darslarni o‘ting, mashqlarni bajaring va javoblaringizni tekshiring. Qiyinchilik tug‘ilsa, AI ustoz xatolaringizni tushuntiradi va yo‘l ko‘rsatadi. Kunlik vazifalarni bajaring, XP ballari va yutuqlarni qo‘lga kiriting. Natijalaringiz saqlanadi.
+
+Bugun bitta darsdan boshlang. Har bir qadam sizni maqsadingizga yaqinlashtiradi!''',
+        '''🌍 Добро пожаловать в QadamAI!
+
+Я QadamAI, ваш персональный ИИ-наставник. Пройдите короткий тест, чтобы определить свой уровень и начать с подходящего урока.
+
+Выберите направление:
+🐍 Python — напишите и запустите свою первую программу.
+🌐 Frontend — создавайте веб-страницы с помощью HTML, CSS и JavaScript.
+🇬🇧 Английский язык — учите новые слова и применяйте их в общении.
+🛡 Кибербезопасность — научитесь распознавать обман и защищать свои аккаунты.
+
+Проходите короткие уроки, выполняйте практические задания и проверяйте ответы. Если что-то не получается, ИИ-наставник объяснит ошибку и даст подсказку. Выполняйте ежедневные задания, зарабатывайте XP и открывайте достижения. Прогресс сохраняется.
+
+Начните сегодня с одного урока. Каждый шаг приближает вас к цели!''',
+        '''🌍 Welcome to QadamAI!
+
+I’m QadamAI, your personal AI tutor. Take a short placement quiz to find the right lesson for your level.
+
+Choose your learning path:
+🐍 Python — write and run your first program.
+🌐 Frontend — build web pages with HTML, CSS and JavaScript.
+🇬🇧 English — learn new words and use them in conversation.
+🛡 Cybersecurity — learn to spot scams and protect your accounts.
+
+Work through short lessons, try hands-on exercises and check your answers. When you get stuck, your AI tutor can explain a mistake and give you a hint. Complete daily challenges, earn XP and unlock achievements. Your progress is saved as you go.
+
+Start with one lesson today. Every step brings you closer to your goal!''',
+    ),
     'help': ('/assistants — yordamchilar\n/new — yangi suhbat\n/plan maqsad — reja tuzish\n/plans — rejalar\n/tasks — vazifalar\n/remind YYYY-MM-DD HH:MM matn [daily|weekly|monthly]\n/reminders — eslatmalar\n/memory — xotira\n/remember matn — eslab qolish\n/language — til\n/timezone Asia/Tashkent — vaqt mintaqasi', '/assistants — помощники\n/new — новый диалог\n/plan цель — составить план\n/plans — планы\n/tasks — задачи\n/remind ГГГГ-ММ-ДД ЧЧ:ММ текст [daily|weekly|monthly]\n/reminders — напоминания\n/memory — память\n/remember текст — запомнить\n/language — язык\n/timezone Asia/Tashkent — часовой пояс', '/assistants\n/new — new chat\n/plan goal — create a plan\n/plans\n/tasks\n/remind YYYY-MM-DD HH:MM text [daily|weekly|monthly]\n/reminders\n/memory\n/remember text\n/language\n/timezone Asia/Tashkent'),
     'choose_assistant': ('Yordamchini tanlang:', 'Выберите помощника:', 'Choose an assistant:'),
     'selected': ('Tanlandi: {name}. Savolingizni yozing.', 'Выбран помощник: {name}. Напишите, чем помочь.', 'Selected: {name}. How can I help?'),
@@ -85,9 +157,10 @@ _INDEX = {"uz": 0, "ru": 1, "en": 2}
 
 
 def t(key: str, lang: str, **kwargs) -> str:
-    text = TEXTS[key][_INDEX.get(lang, 1)]
+    values = TEXTS[key]
+    text = values[_INDEX.get(lang, 2)] or values[2]
     return text.format(**kwargs) if kwargs else text
 
 
 def error_text(code: str, lang: str) -> str:
-    return ERRORS.get(code, TEXTS["internal_error"])[_INDEX.get(lang, 1)]
+    return ERRORS.get(code, TEXTS["internal_error"])[_INDEX.get(lang, 2)]

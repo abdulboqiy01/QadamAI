@@ -1,3 +1,5 @@
+from urllib.parse import parse_qsl, urlencode, urlsplit
+
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 
 from app.assistants.registry import ASSISTANTS
@@ -13,12 +15,20 @@ def markup(*rows) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=[list(r) for r in rows])
 
 
-def app_button(lang: str) -> list[InlineKeyboardButton]:
+def launch(section=""):
     if not settings.webapp_ready:
-        return []
-    return [
-        InlineKeyboardButton(text=t("open_app", lang), web_app=WebAppInfo(url=settings.webapp_url))
-    ]
+        return None
+    url = settings.webapp_url
+    if section:
+        parts = urlsplit(url)
+        params = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k != "qadam"]
+        url = parts._replace(query=urlencode([*params, ("qadam", section)])).geturl()
+    return WebAppInfo(url=url)
+
+
+def app_button(lang: str, section="", label="learn") -> list[InlineKeyboardButton]:
+    app = launch(section)
+    return [InlineKeyboardButton(text=t(label, lang), web_app=app)] if app else []
 
 
 def assistants_menu(lang: str, keys) -> InlineKeyboardMarkup:
@@ -32,21 +42,28 @@ def assistants_menu(lang: str, keys) -> InlineKeyboardMarkup:
     return markup(*rows)
 
 
-def language_menu(lang: str) -> InlineKeyboardMarkup:
+def language_menu(*, change=False) -> InlineKeyboardMarkup:
+    prefix = "change_lang" if change else "lang"
     return markup(
-        [button("🇺🇿 O‘zbekcha", "lang:uz"), button("🇷🇺 Русский", "lang:ru")],
-        [button("🇬🇧 English", "lang:en")],
+        [button("🇬🇧 English", f"{prefix}:en")],
+        [button("🇷🇺 Русский", f"{prefix}:ru")],
+        [button("🇺🇿 O‘zbekcha", f"{prefix}:uz")],
     )
 
 
-MENU = ("new", "history", "goals", "reminders", "favorites", "settings", "help_label")
+LEGACY = ("new", "history", "goals", "reminders", "favorites", "settings", "help_label")
+MENU = ("courses", "progress", "my_profile", "goal", "badges", "mentor", "streak", "settings")
+ACTIONS = {t(key, lang): key for key in (*LEGACY, *MENU, "learn") for lang in ("ru", "en", "uz")}
 
 
 def main_menu(lang):
     from aiogram.types import KeyboardButton, ReplyKeyboardMarkup
 
-    keys = [KeyboardButton(text=t(k, lang)) for k in MENU]
-    rows = [keys[:2], keys[2:4], keys[4:6], keys[6:]]
-    if settings.webapp_ready:
-        rows.insert(0,[KeyboardButton(text=t("open_app",lang), web_app=WebAppInfo(url=settings.webapp_url))])
-    return ReplyKeyboardMarkup(keyboard=rows,resize_keyboard=True)
+    buttons = [
+        KeyboardButton(text=t(k, lang), web_app=launch(k) if k in ("courses", "mentor") else None)
+        for k in MENU
+    ]
+    rows = [buttons[i : i + 2] for i in range(0, len(buttons), 2)]
+    if app := launch():
+        rows.insert(0, [KeyboardButton(text=t("learn", lang), web_app=app)])
+    return ReplyKeyboardMarkup(keyboard=rows, resize_keyboard=True, is_persistent=True)

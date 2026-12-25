@@ -1,6 +1,10 @@
+from contextlib import suppress
+
 from aiogram import F, Router
+from aiogram.exceptions import TelegramBadRequest
 from aiogram.filters import Command, CommandObject, CommandStart
 
+from app.assistants.languages import LANGUAGES
 from app.assistants.registry import ASSISTANTS, DISCLAIMERS
 from app.core.time import is_valid_timezone
 from app.services.assistants import enabled_assistants
@@ -11,8 +15,10 @@ from bot.services.texts import t
 
 
 async def start(message, db, user):
-    if not user.onboarded:
-        return await language(message, user)
+    if not user.onboarded and user.language_mode not in LANGUAGES:
+        return await message.answer(
+            t("first_language", user.language), reply_markup=language_menu()
+        )
     await message.answer(t("welcome", user.language), reply_markup=main_menu(user.language))
 
 
@@ -52,21 +58,28 @@ async def new_chat(message, db, user):
 
 async def language(message, user):
     await message.answer(
-        t("choose_language", user.language), reply_markup=language_menu(user.language)
+        t("choose_language", user.language), reply_markup=language_menu(change=user.onboarded)
     )
 
 
 async def set_language(callback, db, user):
-    mode = callback.data.split(":", 1)[1]
-    if mode not in ("auto", "uz", "ru", "en"):
+    action, _, mode = callback.data.partition(":")
+    if action not in ("lang", "change_lang") or mode not in LANGUAGES:
         raise ServiceError("invalid_input", 422)
-    user.onboarded = True
-    user.language_mode = mode
-    if mode != "auto":
-        user.language = mode
+    # Re-read under a row lock: another worker or Settings may have saved a choice.
+    await db.refresh(user, with_for_update=True)
+    saved = user.onboarded or user.language_mode in LANGUAGES
+    apply = not saved if action == "lang" else saved and user.language_mode != mode
+    if apply:
+        user.onboarded = True
+        user.language_mode = user.language = mode
     await db.commit()
-    await start(callback.message, db, user)
-    await callback.answer()
+    with suppress(TelegramBadRequest):
+        await callback.answer()
+    if apply:
+        await start(callback.message, db, user)
+    with suppress(TelegramBadRequest):
+        await callback.message.edit_reply_markup(reply_markup=None)
 
 
 async def timezone(message, command: CommandObject, db, user):
@@ -96,5 +109,5 @@ def create_router() -> Router:
     router.message.register(timezone, Command("timezone"))
     router.message.register(open_app, Command("app"))
     router.callback_query.register(choose_assistant, F.data.startswith("as:"))
-    router.callback_query.register(set_language, F.data.startswith("lang:"))
+    router.callback_query.register(set_language, F.data.startswith(("lang:", "change_lang:")))
     return router

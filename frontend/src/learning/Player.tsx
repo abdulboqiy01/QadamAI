@@ -1,3 +1,4 @@
+import { useApp } from "../hooks/context";
 import { lazy, Suspense, useState, useEffect } from "react";
 import { ArrowRight, Lightbulb, Sparkles, Check, Star } from "lucide-react";
 import { Buddy } from "./Art";
@@ -17,7 +18,11 @@ export default function Player({
   busy,
   next,
   exit,
+  mentor,
+  onMentorOpened,
 }: {
+  mentor: boolean;
+  onMentorOpened: () => void;
   c: Course;
   l: Lesson;
   p: Profile;
@@ -27,6 +32,7 @@ export default function Player({
   exit: () => void;
 }) {
   const prev = p.progress[l.id];
+  const { t } = useApp();
   const [idx, index] = useState(prev?.done ? 0 : prev?.step || 0);
   const step = l.steps[idx];
   const [value, set] = useState(prev?.draft ?? step.starter ?? "");
@@ -37,7 +43,15 @@ export default function Player({
   const [history, remember] = useState("");
   const [question, ask] = useState(""),
     [reply, tell] = useState(""),
-    [open, expand] = useState(false);
+    [open, expand] = useState(mentor);
+  useEffect(() => {
+    if (mentor) {
+      document
+        .querySelector(".panel.tutor")
+        ?.scrollIntoView({ block: "center" });
+      onMentorOpened();
+    }
+  }, [mentor, onMentorOpened]);
   const [old] = useState({ rank: p.rank, badges: p.badges });
   const code = ["web", "python"].includes(step.type);
   const choose = ["multi", "order", "match"].includes(step.type);
@@ -254,7 +268,7 @@ export default function Player({
           </button>
           <button className="bare" onClick={() => expand(!open)}>
             <Sparkles />
-            AI-наставник
+            {t("mentorTitle")}
           </button>
         </div>
         {hint && (
@@ -273,22 +287,17 @@ export default function Player({
         <article className="panel tutor">
           <div className="lineup">
             <Buddy mood="think" />
-            <strong>Наставник · Gemini</strong>
+            <strong>{t("mentorTitle")} · Gemini</strong>
           </div>
-          <p>
-            {reply ||
-              "Обсудим задание? Покажу следующий шаг или объясню ошибку."}
-          </p>
+          <p>{reply || t("mentorOffer")}</p>
           <textarea
             value={question}
             rows={2}
             maxLength={800}
             onChange={(e) => ask(e.target.value)}
-            placeholder="Что мне проверить сначала?"
+            placeholder={t("mentorPlaceholder")}
           />
-          <small>
-            Вопрос, ответ и вывод отправляются Gemini. Не вводи секреты.
-          </small>
+          <small>{t("mentorPrivacy")}</small>
           <button
             className="soft"
             disabled={busy}
@@ -296,7 +305,7 @@ export default function Player({
               const r = await action("tutor", {
                 ...fields,
                 question:
-                  history.slice(-2000) + "\n" + (question || "Дай подсказку"),
+                  history.slice(-2000) + "\n" + (question || t("mentorHint")),
                 output: output.slice(0, 1500),
               });
               if (r?.reply) {
@@ -308,7 +317,7 @@ export default function Player({
               }
             }}
           >
-            {busy ? "Думаю…" : "Спросить"}
+            {busy ? t("mentorBusy") : t("mentorAsk")}
           </button>
         </article>
       )}
