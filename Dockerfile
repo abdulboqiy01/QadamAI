@@ -12,6 +12,8 @@ WORKDIR /srv
 COPY backend/pyproject.toml ./backend/
 COPY backend/app ./backend/app
 RUN python -m pip install --no-cache-dir ./backend
+COPY --from=frontend /ui/node_modules/@antonz/python-wasi/dist/python.wasm /tmp/python.wasm
+RUN python -m app.services.python_worker --build /tmp/python.wasm
 COPY bot ./bot
 COPY --from=frontend /ui/dist ./web
 RUN useradd --system --uid 10001 qadam

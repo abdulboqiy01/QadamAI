@@ -1,0 +1,1693 @@
+[
+  {
+    "id": "python",
+    "title": "Python Backend",
+    "description": "От первой переменной до логики сервиса заметок.",
+    "levels": [
+      "Начинаю с нуля",
+      "Пишу условия и циклы",
+      "Использую функции и классы",
+      "Работаю с HTTP и SQL",
+      "Проектирую и тестирую API"
+    ],
+    "starts": [
+      0,
+      2,
+      4,
+      10,
+      15
+    ],
+    "lessons": [
+      {
+        "id": "python-1",
+        "name": "Первая программа",
+        "body": "Переменная связывает имя со значением. print выводит его на экран, каждый вызов начинает новую строку.",
+        "example": "name = \"Alex\"\nprint(name)",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что сохранит число, а не текст?",
+            "answers": [
+              "age = 18",
+              "age = \"18\"",
+              "print(18)"
+            ],
+            "key": "age = 18"
+          },
+          {
+            "type": "python",
+            "q": "Измени имя на Ada и выведи имя и возраст 18 на отдельных строках.",
+            "starter": "name = \"Alex\"\nage = 18\nprint(name)\nprint(age)",
+            "key": "Ada\n18"
+          }
+        ],
+        "level": 1
+      },
+      {
+        "id": "python-2",
+        "name": "Числа и строки",
+        "body": "Оператор + складывает числа, но соединяет строки. int превращает цифровую строку в целое число.",
+        "example": "int(\"20\") + 3  # 23",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что вернёт \"2\" + \"5\"?",
+            "answers": [
+              "25",
+              "7",
+              "Ошибка"
+            ],
+            "key": "25"
+          },
+          {
+            "type": "python",
+            "q": "Преобразуй цену в число и прибавь 5. Выведи 25.",
+            "starter": "price = \"20\"\nprint(price + 5)",
+            "key": "25"
+          }
+        ],
+        "level": 1
+      },
+      {
+        "id": "python-3",
+        "name": "Условия",
+        "body": "Ветка if выбирается при истинном условии. Знак >= включает границу, а отступ определяет тело ветки.",
+        "example": "if age >= 18:\n    print(\"Adult\")",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какой возраст пройдёт проверку age >= 18?",
+            "answers": [
+              "18",
+              "17",
+              "10"
+            ],
+            "key": "18"
+          },
+          {
+            "type": "python",
+            "q": "Исправь границу, чтобы для возраста 18 появилось Adult.",
+            "starter": "age = 18\nif age > 18:\n    print(\"Adult\")\nelse:\n    print(\"Minor\")",
+            "key": "Adult"
+          }
+        ],
+        "level": 2
+      },
+      {
+        "id": "python-4",
+        "name": "Циклы for",
+        "body": "for повторяет блок. i получает очередное значение. range(5) даёт пять чисел от 0 до 4. print показывает результат каждого шага.",
+        "example": "for i in range(5):\n    print(\"Hello\", i)\n# Hello 0 … Hello 4",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какое последнее значение в range(10)?",
+            "answers": [
+              "9",
+              "10",
+              "1"
+            ],
+            "key": "9"
+          },
+          {
+            "type": "python",
+            "q": "Исправь синтаксис и выведи числа от 0 до 9 по одному в строке.",
+            "starter": "for i in range(5)\n    print(i)",
+            "key": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+            "debug": true
+          }
+        ],
+        "level": 2
+      },
+      {
+        "id": "python-5",
+        "name": "Функции",
+        "body": "def задаёт функцию с параметрами. return возвращает значение вызывающему коду, а print только показывает его.",
+        "example": "def greet(name):\n    return \"Hello \" + name\nprint(greet(\"Alex\"))",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Как вернуть результат из функции?",
+            "answers": [
+              "return",
+              "print",
+              "break"
+            ],
+            "key": "return"
+          },
+          {
+            "type": "python",
+            "q": "Напиши square(n), возвращающую квадрат числа. Не печатай внутри функции.",
+            "starter": "def square(n):\n    return n",
+            "key": "square",
+            "tests": [
+              [
+                "2",
+                "4"
+              ],
+              [
+                "5",
+                "25"
+              ],
+              [
+                "10",
+                "100"
+              ],
+              [
+                "-3",
+                "9"
+              ]
+            ]
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "python-6",
+        "name": "Списки",
+        "body": "Элементы списка пронумерованы с нуля. Цикл for проходит по самим значениям, а не индексам.",
+        "example": "numbers = [1, 2, 3, 4, 5]\nfor number in numbers:\n    print(number)",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Как получить первый элемент списка a?",
+            "answers": [
+              "a[0]",
+              "a[1]",
+              "a[-1]"
+            ],
+            "key": "a[0]"
+          },
+          {
+            "type": "python",
+            "q": "Выведи только чётные элементы. Остаток от деления на 2 должен быть 0.",
+            "starter": "numbers = [1, 2, 3, 4, 5]\nfor n in numbers:\n    print(n)",
+            "key": "2\n4"
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "python-7",
+        "name": "Словари",
+        "body": "Словарь хранит значения по ключам. Метод get принимает запасное значение, если ключ отсутствует.",
+        "example": "scores = {\"Ada\": 9}\nscores.get(\"Sam\", 0)",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Как получить 0 для неизвестного имени?",
+            "answers": [
+              "scores.get(name, 0)",
+              "scores[name]",
+              "scores.keys()"
+            ],
+            "key": "scores.get(name, 0)"
+          },
+          {
+            "type": "python",
+            "q": "Выведи балл Ada и 0 для Sam на двух строках.",
+            "starter": "scores = {\"Ada\": 9}\nfor name in [\"Ada\",\"Sam\"]:\n    print(scores[name])",
+            "key": "9\n0"
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "python-8",
+        "name": "Классы и объекты",
+        "body": "Класс описывает поведение объектов. __init__ сохраняет данные в экземпляре через self. Методы читают их тем же способом.",
+        "example": "student = Student(\"Alex\")\nstudent.introduce()",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какая запись создаёт атрибут объекта?",
+            "answers": [
+              "self.name = name",
+              "name = name",
+              "print(name)"
+            ],
+            "key": "self.name = name"
+          },
+          {
+            "type": "python",
+            "q": "Исправь метод, чтобы он вывел My name is Alex.",
+            "starter": "class Student:\n    def __init__(self, name):\n        self.name = name\n    def introduce(self):\n        print(\"My name is\", name)\nStudent(\"Alex\").introduce()",
+            "key": "My name is Alex"
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "python-9",
+        "name": "Модули",
+        "body": "import подключает модуль. Вызов через точку показывает, где определена функция. В учебной среде нет установки сторонних пакетов.",
+        "example": "import math\nmath.sqrt(16)",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Как обратиться к функции sqrt из math?",
+            "answers": [
+              "math.sqrt(9)",
+              "math(9)",
+              "sqrt.math(9)"
+            ],
+            "key": "math.sqrt(9)"
+          },
+          {
+            "type": "python",
+            "q": "Найди квадратный корень 81 через math и выведи его целую часть.",
+            "starter": "import math\nprint(int(math.sqrt(16)))",
+            "key": "9"
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "python-10",
+        "name": "Git и история",
+        "body": "git add выбирает изменения, commit записывает их локально, push публикует историю. Перед фиксацией проверь diff.",
+        "example": "git status → git add → git commit",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какая команда создаёт локальную запись изменений?",
+            "answers": [
+              "git commit",
+              "git push",
+              "git status"
+            ],
+            "key": "git commit"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: git status → git add → ___",
+            "key": "git commit",
+            "hint": ""
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "python-11",
+        "name": "HTTP и REST",
+        "body": "Ресурс имеет адрес. GET читает его, POST создаёт дочернюю запись. Для успешного создания обычно возвращают 201.",
+        "example": "POST /notes → 201 Created",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Как прочитать заметку 8?",
+            "answers": [
+              "GET /notes/8",
+              "POST /notes",
+              "DELETE /notes/8"
+            ],
+            "key": "GET /notes/8"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: POST /notes → ___ Created",
+            "key": "201",
+            "hint": ""
+          }
+        ],
+        "level": 4
+      },
+      {
+        "id": "python-12",
+        "name": "FastAPI",
+        "body": "Декоратор связывает метод и путь с функцией. Аннотация int указывает, что параметр пути должен быть целым.",
+        "example": "@app.get(\"/notes/{id}\")\ndef note(id: int):\n    return {\"id\": id}",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какое значение подходит для id: int?",
+            "answers": [
+              "42",
+              "abc",
+              "4.5"
+            ],
+            "key": "42"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: @app.get(\"/notes/{id}\")\ndef note(id: ___):\n    return {\"id\": id}",
+            "key": "int",
+            "hint": ""
+          }
+        ],
+        "level": 4
+      },
+      {
+        "id": "python-13",
+        "name": "Базы данных и SQL",
+        "body": "SELECT выбирает столбцы, WHERE ограничивает строки. Для сортировки нужен ORDER BY.",
+        "example": "SELECT title FROM notes WHERE done = true",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что фильтрует строки по условию?",
+            "answers": [
+              "WHERE",
+              "ORDER BY",
+              "LIMIT"
+            ],
+            "key": "WHERE"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: SELECT title FROM notes ___ done = true",
+            "key": "WHERE",
+            "hint": ""
+          }
+        ],
+        "level": 4
+      },
+      {
+        "id": "python-14",
+        "name": "SQLAlchemy",
+        "body": "Сессия объединяет изменения в транзакцию. flush отправляет изменения в БД без окончательного подтверждения.",
+        "example": "session.add(note)\nawait session.commit()",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что подтверждает транзакцию?",
+            "answers": [
+              "commit",
+              "flush",
+              "rollback"
+            ],
+            "key": "commit"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: session.add(note)\nawait session.___()",
+            "key": "commit",
+            "hint": ""
+          }
+        ],
+        "level": 4
+      },
+      {
+        "id": "python-15",
+        "name": "Аутентификация",
+        "body": "Проверка личности и проверка прав — разные этапы. Для чтения личных заметок сервер использует владельца из проверенной сессии.",
+        "example": "Note.user_id == current_user.id",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Где брать идентификатор владельца?",
+            "answers": [
+              "Из проверенной сессии",
+              "Из поля формы",
+              "Из названия заметки"
+            ],
+            "key": "Из проверенной сессии"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: Note.user_id == ___",
+            "key": "current_user.id",
+            "hint": ""
+          }
+        ],
+        "level": 4
+      },
+      {
+        "id": "python-16",
+        "name": "Тестирование",
+        "body": "Проверка границ помогает заметить ошибку в сравнении. Проверь значение ниже порога, на пороге и выше.",
+        "example": "assert allowed(18) is True",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какой набор проверяет границу 18?",
+            "answers": [
+              "17, 18, 19",
+              "20, 30, 40",
+              "1, 2, 3"
+            ],
+            "key": "17, 18, 19"
+          },
+          {
+            "type": "python",
+            "q": "Исправь allowed для минимального возраста 18. Функция возвращает True или False.",
+            "starter": "def allowed(age):\n    return age > 18",
+            "key": "allowed",
+            "tests": [
+              [
+                "17",
+                "False"
+              ],
+              [
+                "18",
+                "True"
+              ],
+              [
+                "21",
+                "True"
+              ]
+            ]
+          }
+        ],
+        "level": 5
+      },
+      {
+        "id": "python-17",
+        "name": "Деплой",
+        "body": "Процесс читает порт из окружения. Проверка готовности показывает доступность зависимостей, проверка жизни — работу процесса.",
+        "example": "GET /health/ready → 200",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Как поступить при недоступности обязательной БД?",
+            "answers": [
+              "Вернуть 503 в readiness",
+              "Всегда отвечать 200",
+              "Удалить данные"
+            ],
+            "key": "Вернуть 503 в readiness"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: GET /health/ready → ___",
+            "key": "200",
+            "hint": ""
+          }
+        ],
+        "level": 5
+      },
+      {
+        "id": "python-18",
+        "name": "Проект · Сервис заметок",
+        "body": "Отделяй логику фильтрации от HTTP. Чистую функцию можно проверить без сервера и реальной базы.",
+        "example": "[{\"title\": \"Read\", \"done\": False}] → [\"Read\"]",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что должна вернуть функция для пустого списка?",
+            "answers": [
+              "[]",
+              "None",
+              "Ошибка"
+            ],
+            "key": "[]"
+          },
+          {
+            "type": "python",
+            "q": "Создай функцию pending(notes), возвращающую список заголовков незавершённых заметок в исходном порядке.",
+            "starter": "def pending(notes):\n    return []",
+            "key": "pending",
+            "tests": [
+              [
+                "[]",
+                "[]"
+              ],
+              [
+                "[{'title':'A','done':False},{'title':'B','done':True}]",
+                "['A']"
+              ],
+              [
+                "[{'title':'X','done':False},{'title':'Y','done':False}]",
+                "['X', 'Y']"
+              ]
+            ]
+          }
+        ],
+        "project": true,
+        "level": 5
+      }
+    ],
+    "quiz": [
+      {
+        "skill": "Переменные",
+        "q": "x = 3; x += 2. Чему равен x?",
+        "key": "5",
+        "answers": [
+          "5",
+          "3",
+          "2"
+        ]
+      },
+      {
+        "skill": "Типы",
+        "q": "Какой тип имеет 3.5?",
+        "key": "float",
+        "answers": [
+          "float",
+          "int",
+          "str"
+        ]
+      },
+      {
+        "skill": "Условия",
+        "q": "Что вернёт 2 > 3?",
+        "key": "False",
+        "answers": [
+          "False",
+          "True",
+          "None"
+        ]
+      },
+      {
+        "skill": "Циклы",
+        "q": "Сколько шагов в range(2, 6)?",
+        "key": "4",
+        "answers": [
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      {
+        "skill": "Функции",
+        "q": "Что вернёт def f(n): return n*2 при f(4)?",
+        "key": "8",
+        "answers": [
+          "8",
+          "4",
+          "2"
+        ]
+      },
+      {
+        "skill": "Структуры",
+        "q": "Какая коллекция хранит уникальные элементы?",
+        "key": "set",
+        "answers": [
+          "set",
+          "list",
+          "tuple"
+        ]
+      },
+      {
+        "skill": "ООП",
+        "q": "Как обычно называется ссылка на экземпляр?",
+        "key": "self",
+        "answers": [
+          "self",
+          "cls",
+          "this"
+        ]
+      },
+      {
+        "skill": "Код",
+        "q": "Что напечатает print(sum([2, 3]) * 2)?",
+        "key": "10",
+        "answers": [
+          "10",
+          "7",
+          "5"
+        ]
+      },
+      {
+        "skill": "HTTP",
+        "q": "Какой статус означает создание ресурса?",
+        "key": "201",
+        "answers": [
+          "201",
+          "404",
+          "500"
+        ]
+      },
+      {
+        "skill": "REST",
+        "q": "Какой метод обычно читает список?",
+        "key": "GET",
+        "answers": [
+          "GET",
+          "POST",
+          "DELETE"
+        ]
+      },
+      {
+        "skill": "SQL",
+        "q": "Как отсортировать строки?",
+        "key": "ORDER BY",
+        "answers": [
+          "ORDER BY",
+          "GROUP BY",
+          "LIMIT"
+        ]
+      },
+      {
+        "skill": "Доступ",
+        "q": "Где проверяют право читать запись?",
+        "key": "На сервере",
+        "answers": [
+          "На сервере",
+          "В CSS",
+          "В URL"
+        ]
+      },
+      {
+        "skill": "Базы",
+        "q": "Что отменяет транзакцию?",
+        "key": "rollback",
+        "answers": [
+          "rollback",
+          "commit",
+          "flush"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "english",
+    "title": "English",
+    "description": "Повседневные диалоги, словарная практика и аргументация.",
+    "levels": [
+      "A1 · Могу представиться",
+      "A2 · Обсуждаю привычки",
+      "B1 · Пишу письма",
+      "B2 · Аргументирую мнение"
+    ],
+    "starts": [
+      0,
+      2,
+      5,
+      8
+    ],
+    "lessons": [
+      {
+        "id": "english-1",
+        "name": "About me · Знакомство",
+        "body": "Используй I am для рассказа о себе. С he или she нужна форма is, а с they — are.",
+        "example": "I am Ali. She is Maya. They are friends.",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "I ___ a student.",
+            "answers": [
+              "am",
+              "is",
+              "are"
+            ],
+            "key": "am"
+          },
+          {
+            "type": "order",
+            "q": "Собери фразу «Я из Ташкента»",
+            "key": "I|am|from|Tashkent",
+            "answers": [
+              "Tashkent",
+              "from",
+              "am",
+              "I"
+            ]
+          }
+        ],
+        "level": 1
+      },
+      {
+        "id": "english-2",
+        "name": "Everyday words · Слова",
+        "body": "Слово borrow означает взять на время. Lend означает дать на время. Представь направление движения вещи.",
+        "example": "Can I borrow your pen? — Можно взять ручку?",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Как сказать «одолжить мне»? Can you ___ me a pen?",
+            "answers": [
+              "lend",
+              "borrow",
+              "take"
+            ],
+            "key": "lend"
+          },
+          {
+            "type": "match",
+            "q": "Подбери переводы по порядку: book · pen · desk",
+            "key": "книга|ручка|стол",
+            "answers": [
+              "стол",
+              "ручка",
+              "книга"
+            ]
+          }
+        ],
+        "level": 1
+      },
+      {
+        "id": "english-3",
+        "name": "Present simple",
+        "body": "Для привычки используй настоящее простое время. К глаголу после he, she, it в утверждении добавляется -s или -es.",
+        "example": "I work. She works. Does she work?",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "He ___ to school every day.",
+            "answers": [
+              "goes",
+              "go",
+              "going"
+            ],
+            "key": "goes"
+          },
+          {
+            "type": "fill",
+            "q": "She ___ (work) on Fridays.",
+            "key": "works"
+          }
+        ],
+        "level": 2
+      },
+      {
+        "id": "english-4",
+        "name": "Reading · Расписание",
+        "body": "Сначала найди главное событие и время. Слово before обозначает «до», after — «после».",
+        "example": "Mia leaves at eight. Her train arrives thirty minutes later.",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "When does the train arrive?",
+            "answers": [
+              "8:30",
+              "7:30",
+              "9:00"
+            ],
+            "key": "8:30"
+          },
+          {
+            "type": "boolean",
+            "q": "Mia arrives before 8:15.",
+            "key": "False",
+            "answers": [
+              "True",
+              "False"
+            ]
+          }
+        ],
+        "level": 2
+      },
+      {
+        "id": "english-5",
+        "name": "Listening · Время",
+        "body": "В английском quarter — четверть часа. Past указывает на минуты после часа, to — до следующего.",
+        "example": "Half past ten = 10:30",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "A quarter to six — это…",
+            "answers": [
+              "5:45",
+              "6:15",
+              "6:45"
+            ],
+            "key": "5:45"
+          },
+          {
+            "type": "fill",
+            "q": "Запиши цифрами ten past six (ч:мм).",
+            "key": "6:10"
+          }
+        ],
+        "level": 2
+      },
+      {
+        "id": "english-6",
+        "name": "Speaking · В кафе",
+        "body": "Для вежливой просьбы используй Could I have…? Произнеси фразу вслух, выделяя название напитка.",
+        "example": "Could I have a glass of water, please?",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какая просьба звучит вежливо?",
+            "answers": [
+              "Could I have tea, please?",
+              "Give me tea now.",
+              "Tea yesterday."
+            ],
+            "key": "Could I have tea, please?"
+          },
+          {
+            "type": "order",
+            "q": "Собери вежливую просьбу",
+            "key": "Could|I|have|water|please?",
+            "answers": [
+              "please?",
+              "water",
+              "have",
+              "I",
+              "Could"
+            ]
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "english-7",
+        "name": "Writing · Письмо",
+        "body": "Начни с обращения, назови цель и добавь конкретную просьбу. Заверши письмо благодарностью.",
+        "example": "Dear Jo, could we meet on Friday? Thank you!",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Как вежливо начать письмо знакомому?",
+            "answers": [
+              "Dear Sam,",
+              "Thanks for reading.",
+              "Best wishes,"
+            ],
+            "key": "Dear Sam,"
+          },
+          {
+            "type": "writing",
+            "q": "Напиши письмо из 10+ слов. Обратись через Dear, задай вопрос с could и поблагодари через thank.",
+            "key": "dear|could|thank"
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "english-8",
+        "name": "Conversation · Планы",
+        "body": "Если уже есть договорённость, используй Present Continuous с указанием времени.",
+        "example": "We are meeting at six tonight.",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "I ___ Sam tomorrow. We already booked a table.",
+            "answers": [
+              "am meeting",
+              "met",
+              "have met"
+            ],
+            "key": "am meeting"
+          },
+          {
+            "type": "multi",
+            "q": "Отметь две формы Present Continuous",
+            "key": "are going|is meeting",
+            "answers": [
+              "is meeting",
+              "met",
+              "are going",
+              "went"
+            ]
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "english-9",
+        "name": "Academic English",
+        "body": "Связывай утверждения по смыслу. However вводит контраст, therefore — вывод, moreover — дополнение.",
+        "example": "The sample was small. However, the results were consistent.",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Costs rose. ___, we reduced spending.",
+            "answers": [
+              "Therefore",
+              "Yesterday",
+              "Despite"
+            ],
+            "key": "Therefore"
+          },
+          {
+            "type": "fill",
+            "q": "Вставь связку контраста: The cost fell. ___, demand did not change.",
+            "key": "however"
+          }
+        ],
+        "level": 4
+      },
+      {
+        "id": "english-10",
+        "name": "Проект · IELTS",
+        "body": "Сформулируй позицию, объясни причину и подкрепи её примером. Это практика структуры, а не официальный балл IELTS.",
+        "example": "I believe parks matter because they improve health. For example, people can walk there.",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что делает аргумент конкретнее?",
+            "answers": [
+              "A relevant example",
+              "A repeated title",
+              "An unrelated quote"
+            ],
+            "key": "A relevant example"
+          },
+          {
+            "type": "writing",
+            "q": "Мини-эссе о пользе парков. Минимум 25 слов. Используй I believe, because и for example.",
+            "key": "i believe|because|for example"
+          }
+        ],
+        "project": true,
+        "level": 4
+      }
+    ],
+    "quiz": [
+      {
+        "skill": "Слова",
+        "q": "Which word means «книга»?",
+        "key": "book",
+        "answers": [
+          "book",
+          "table",
+          "look"
+        ]
+      },
+      {
+        "skill": "Грамматика",
+        "q": "She ___ coffee.",
+        "key": "likes",
+        "answers": [
+          "likes",
+          "like",
+          "liking"
+        ]
+      },
+      {
+        "skill": "Чтение",
+        "q": "Tom left before Kate. Who left first?",
+        "key": "Tom",
+        "answers": [
+          "Tom",
+          "Kate",
+          "Both together"
+        ]
+      },
+      {
+        "skill": "Предложение",
+        "q": "Выбери правильный вопрос.",
+        "key": "Do you swim?",
+        "answers": [
+          "Do you swim?",
+          "You do swim?",
+          "Swim you do?"
+        ]
+      },
+      {
+        "skill": "Времена",
+        "q": "I have lived here ___ May.",
+        "key": "since",
+        "answers": [
+          "since",
+          "for",
+          "from then"
+        ]
+      },
+      {
+        "skill": "Аргумент",
+        "q": "We tried hard. ___, we lost.",
+        "key": "However",
+        "answers": [
+          "However",
+          "For instance",
+          "As a result of"
+        ]
+      }
+    ],
+    "words": [
+      "borrow|взять взаймы",
+      "lend|дать взаймы",
+      "desk|письменный стол",
+      "arrive|прибывать",
+      "leave|уходить",
+      "meet|встречать",
+      "water|вода",
+      "sample|образец",
+      "evidence|доказательство",
+      "health|здоровье"
+    ]
+  },
+  {
+    "id": "frontend",
+    "title": "Frontend",
+    "description": "Сверстай страницу и оживи её с помощью JavaScript.",
+    "levels": [
+      "Начинаю с нуля",
+      "Верстаю на HTML и CSS",
+      "Использую JavaScript и DOM",
+      "Пишу компоненты React",
+      "Проектирую интерфейсы"
+    ],
+    "starts": [
+      0,
+      1,
+      3,
+      6,
+      9
+    ],
+    "lessons": [
+      {
+        "id": "frontend-1",
+        "name": "Разметка HTML",
+        "body": "Элементы задают смысл. Главный заголовок страницы помещают в h1. Текст между тегами виден читателю.",
+        "example": "<h1>Мой дневник</h1>",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какой тег обозначает главный заголовок?",
+            "answers": [
+              "h1",
+              "p",
+              "div"
+            ],
+            "key": "h1"
+          },
+          {
+            "type": "web",
+            "q": "Добавь заголовок h1 с текстом QadamAI.",
+            "starter": "<p>QadamAI</p>",
+            "key": "<h1>QadamAI</h1>"
+          }
+        ],
+        "level": 1
+      },
+      {
+        "id": "frontend-2",
+        "name": "Стили CSS",
+        "body": "Селектор выбирает элементы. В фигурных скобках свойство и значение разделяются двоеточием.",
+        "example": "h1 { color: green; }",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какое свойство меняет цвет букв?",
+            "answers": [
+              "color",
+              "background",
+              "padding"
+            ],
+            "key": "color"
+          },
+          {
+            "type": "web",
+            "q": "Сделай цвет заголовка зелёным через color: green.",
+            "starter": "<h1>Сад</h1><style>h1 { color: gray; }</style>",
+            "key": "color: green"
+          }
+        ],
+        "level": 2
+      },
+      {
+        "id": "frontend-3",
+        "name": "Адаптивная сетка",
+        "body": "Flexbox размещает элементы вдоль оси. Перенос позволяет карточкам перейти на следующую строку при нехватке места.",
+        "example": ".row { display: flex; flex-wrap: wrap; }",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Как разрешить перенос?",
+            "answers": [
+              "flex-wrap: wrap",
+              "flex-wrap: nowrap",
+              "display: block"
+            ],
+            "key": "flex-wrap: wrap"
+          },
+          {
+            "type": "web",
+            "q": "Добавь flex-wrap: wrap в правило для main.",
+            "starter": "<style>main{display:flex}b{width:70%}</style><main><b>Раз</b><b>Два</b></main>",
+            "key": "flex-wrap: wrap"
+          }
+        ],
+        "level": 2
+      },
+      {
+        "id": "frontend-4",
+        "name": "Основы JavaScript",
+        "body": "const сохраняет ссылку, let допускает новое присваивание. map создаёт массив из результатов функции.",
+        "example": "[1, 2].map(x => x * 2)",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Получится какой массив?",
+            "answers": [
+              "[2, 4]",
+              "[1, 2]",
+              "[3]"
+            ],
+            "key": "[2, 4]"
+          },
+          {
+            "type": "web",
+            "q": "Удвой оба значения, используя x * 2.",
+            "starter": "<p></p><script>document.querySelector(\"p\").textContent = [1,2].map(x => x + 1)</script>",
+            "key": "x * 2"
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "frontend-5",
+        "name": "События DOM",
+        "body": "querySelector находит элемент. addEventListener регистрирует функцию, которая выполнится при событии.",
+        "example": "button.addEventListener(\"click\", handle)",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какое событие соответствует нажатию?",
+            "answers": [
+              "click",
+              "load",
+              "input"
+            ],
+            "key": "click"
+          },
+          {
+            "type": "web",
+            "q": "Исправь событие на click и нажми кнопку в превью.",
+            "starter": "<button>Нажми</button><script>const b=document.querySelector(\"button\"); b.addEventListener(\"load\",()=>b.textContent=\"Готово\")</script>",
+            "key": "addEventListener(\"click\","
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "frontend-6",
+        "name": "Асинхронность",
+        "body": "async-функция возвращает Promise. await приостанавливает выполнение функции до получения результата. Ошибки обрабатывают в catch.",
+        "example": "const value = await Promise.resolve(42)",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что возвращает async-функция?",
+            "answers": [
+              "Promise",
+              "Только строку",
+              "Всегда null"
+            ],
+            "key": "Promise"
+          },
+          {
+            "type": "web",
+            "q": "Дождись результата через await Promise.resolve и проверь число в превью.",
+            "starter": "<p></p><script>async function show(){document.querySelector(\"p\").textContent=Promise.resolve(42)} show()</script>",
+            "key": "await Promise.resolve"
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "frontend-7",
+        "name": "React и JSX",
+        "body": "JSX описывает интерфейс. Фигурные скобки вставляют выражение, а с большой буквы пишут имя компонента.",
+        "example": "const title = <h1>{name}</h1>",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Как вставить значение переменной name?",
+            "answers": [
+              "{name}",
+              "name",
+              "[name]"
+            ],
+            "key": "{name}"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: const title = <h1>{___}</h1>",
+            "key": "name",
+            "hint": ""
+          }
+        ],
+        "level": 4
+      },
+      {
+        "id": "frontend-8",
+        "name": "Компоненты",
+        "body": "Props передают данные от родителя. Компонент читает их без прямого изменения.",
+        "example": "function Tag({label}) { return <b>{label}</b> }",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Чем передать строку в Tag?",
+            "answers": [
+              "<Tag label=\"Go\" />",
+              "<Tag = Go />",
+              "Tag.label = Go"
+            ],
+            "key": "<Tag label=\"Go\" />"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: function Tag({___}) { return <b>{label}</b> }",
+            "key": "label",
+            "hint": ""
+          }
+        ],
+        "level": 4
+      },
+      {
+        "id": "frontend-9",
+        "name": "Состояние и хуки",
+        "body": "useState хранит состояние между рендерами. Обновление на основе предыдущего значения удобно описать функцией.",
+        "example": "setCount(n => n + 1)",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что запускает обновление интерфейса?",
+            "answers": [
+              "setCount(2)",
+              "count = 2",
+              "console.log(2)"
+            ],
+            "key": "setCount(2)"
+          },
+          {
+            "type": "fill",
+            "q": "Как называется хук состояния?",
+            "key": "useState",
+            "hint": ""
+          }
+        ],
+        "level": 4
+      },
+      {
+        "id": "frontend-10",
+        "name": "Работа с API",
+        "body": "fetch может завершиться ответом HTTP 404. Перед чтением данных проверь response.ok и покажи понятное сообщение при ошибке.",
+        "example": "if (!response.ok) throw Error(\"Нет данных\")",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что проверить перед разбором ответа?",
+            "answers": [
+              "response.ok",
+              "window.name",
+              "document.title"
+            ],
+            "key": "response.ok"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: if (!___) throw Error(\"Нет данных\")",
+            "key": "response.ok",
+            "hint": ""
+          }
+        ],
+        "level": 5
+      },
+      {
+        "id": "frontend-11",
+        "name": "Проект · Счётчик",
+        "body": "Собери элемент управления, обработчик события и вывод. Дай кнопке понятное название и проверь несколько нажатий.",
+        "example": "Клик → обновить число → показать",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Где хранить текущее число между вызовами обработчика?",
+            "answers": [
+              "Вне обработчика",
+              "Внутри обработчика с обнулением",
+              "В названии события"
+            ],
+            "key": "Вне обработчика"
+          },
+          {
+            "type": "web",
+            "q": "Добавь обработчик click, увеличивающий n через n++ и записывающий результат в textContent.",
+            "starter": "<button>+1</button><output>0</output><script>let n=0; const b=document.querySelector(\"button\"); const out=document.querySelector(\"output\");</script>",
+            "key": "addEventListener(\"click\",~n++~out.textContent"
+          }
+        ],
+        "project": true,
+        "level": 5
+      }
+    ],
+    "quiz": [
+      {
+        "skill": "HTML",
+        "q": "Как обозначить ссылку?",
+        "key": "a",
+        "answers": [
+          "a",
+          "p",
+          "div"
+        ]
+      },
+      {
+        "skill": "CSS",
+        "q": "Селектор класса button?",
+        "key": ".button",
+        "answers": [
+          ".button",
+          "#button",
+          "button"
+        ]
+      },
+      {
+        "skill": "JavaScript",
+        "q": "Какой метод преобразует каждый элемент массива?",
+        "key": "map",
+        "answers": [
+          "map",
+          "join",
+          "pop"
+        ]
+      },
+      {
+        "skill": "DOM",
+        "q": "Как выбрать элемент по селектору?",
+        "key": "querySelector",
+        "answers": [
+          "querySelector",
+          "fetch",
+          "toString"
+        ]
+      },
+      {
+        "skill": "React",
+        "q": "Какой хук хранит состояние?",
+        "key": "useState",
+        "answers": [
+          "useState",
+          "useRefetch",
+          "useHTML"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "security",
+    "title": "Кибербезопасность",
+    "description": "Научись защищать данные и разбирать события на учебных примерах.",
+    "levels": [
+      "Начинаю с нуля",
+      "Знаю основы Linux и сетей",
+      "Понимаю DNS и доступ",
+      "Читаю журналы событий",
+      "Планирую реагирование"
+    ],
+    "starts": [
+      0,
+      1,
+      3,
+      7,
+      8
+    ],
+    "lessons": [
+      {
+        "id": "security-1",
+        "name": "Защита информации",
+        "body": "Конфиденциальность ограничивает чтение, целостность защищает от нежелательных изменений, доступность обеспечивает работу системы.",
+        "example": "Резервная копия помогает восстановить сервис.",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что поддерживает доступность после сбоя диска?",
+            "answers": [
+              "Проверенное восстановление из копии",
+              "Смена цвета экрана",
+              "Скрытый ярлык"
+            ],
+            "key": "Проверенное восстановление из копии"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: Резервная ___ помогает восстановить сервис.",
+            "key": "копия",
+            "hint": ""
+          }
+        ],
+        "level": 1
+      },
+      {
+        "id": "security-2",
+        "name": "Сети и DNS",
+        "body": "DNS сопоставляет имена с записями. Для IPv4 используется запись A, для IPv6 — AAAA. TCP обеспечивает упорядоченную доставку.",
+        "example": "Имя → DNS → адрес → соединение",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какая запись содержит IPv4-адрес?",
+            "answers": [
+              "A",
+              "AAAA",
+              "MX"
+            ],
+            "key": "A"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: Имя → DNS → ___ → соединение",
+            "key": "адрес",
+            "hint": ""
+          }
+        ],
+        "level": 2
+      },
+      {
+        "id": "security-3",
+        "name": "Linux и права",
+        "body": "Права чтения, записи и исполнения задают отдельно для владельца, группы и остальных. Доступ дают по необходимости.",
+        "example": "r — чтение, w — запись, x — выполнение",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какое право требуется читателю документа?",
+            "answers": [
+              "r",
+              "w",
+              "x"
+            ],
+            "key": "r"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: r — ___, w — запись, x — выполнение",
+            "key": "чтение",
+            "hint": ""
+          }
+        ],
+        "level": 2
+      },
+      {
+        "id": "security-4",
+        "name": "Безопасность веба",
+        "body": "HTTPS защищает передачу между клиентом и сервером. При предупреждении о сертификате не вводи личные данные.",
+        "example": "Браузер предупреждает о недоверенном сертификате.",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что делать при таком предупреждении?",
+            "answers": [
+              "Закрыть страницу и проверить адрес",
+              "Ввести пароль",
+              "Игнорировать предупреждение"
+            ],
+            "key": "Закрыть страницу и проверить адрес"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: Браузер предупреждает о недоверенном ___.",
+            "key": "сертификате",
+            "hint": ""
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "security-5",
+        "name": "Вход и доступ",
+        "body": "Аутентификация подтверждает личность. Авторизация определяет доступные действия. Второй независимый фактор усиливает защиту.",
+        "example": "Пользователь вошёл, но не может менять роли.",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что ограничило изменение ролей?",
+            "answers": [
+              "Авторизация",
+              "DNS",
+              "Сжатие"
+            ],
+            "key": "Авторизация"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: Пользователь вошёл, но не может менять ___.",
+            "key": "роли",
+            "hint": ""
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "security-6",
+        "name": "Основы криптографии",
+        "body": "Шифрование защищает содержимое. Контрольная сумма помогает сверить файл с эталоном из доверенного источника. Подпись позволяет проверить происхождение.",
+        "example": "Обновление сопровождается подписью издателя.",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что подтверждает происхождение обновления?",
+            "answers": [
+              "Проверка подписи доверенным ключом",
+              "Размер файла",
+              "Расширение файла"
+            ],
+            "key": "Проверка подписи доверенным ключом"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: Обновление сопровождается ___ издателя.",
+            "key": "подписью",
+            "hint": ""
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "security-7",
+        "name": "Безопасные настройки",
+        "body": "Устаревшие компоненты и лишние разрешения повышают риск. Обновления сначала проверяют на тестовом стенде, затем внедряют с планом возврата.",
+        "example": "Для приложения доступно обновление безопасности.",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Что подготовить перед обновлением?",
+            "answers": [
+              "Проверенную копию и план возврата",
+              "Общую учётную запись",
+              "Отключение журналов"
+            ],
+            "key": "Проверенную копию и план возврата"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: Для приложения доступно ___ безопасности.",
+            "key": "обновление",
+            "hint": ""
+          }
+        ],
+        "level": 3
+      },
+      {
+        "id": "security-8",
+        "name": "Мониторинг",
+        "body": "Журналы фиксируют время, событие и результат. Секретные значения в журнал не попадают. Единая временная зона помогает сопоставить события.",
+        "example": "10:01 UTC · backup · failed",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Какой факт подтверждён записью?",
+            "answers": [
+              "Копирование завершилось ошибкой",
+              "Данные удалены",
+              "Сервис взломан"
+            ],
+            "key": "Копирование завершилось ошибкой"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: 10:01 UTC · backup · ___",
+            "key": "failed",
+            "hint": ""
+          }
+        ],
+        "level": 4
+      },
+      {
+        "id": "security-9",
+        "name": "Разбор инцидентов",
+        "body": "Разделяй наблюдения и предположения. Сохрани исходные записи, отметь время и сообщи ответственному по утверждённой процедуре.",
+        "example": "10:01 ошибка → 10:03 повтор → 10:04 успех",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Как долго длился интервал от ошибки до успеха?",
+            "answers": [
+              "3 минуты",
+              "4 минуты",
+              "1 минута"
+            ],
+            "key": "3 минуты"
+          },
+          {
+            "type": "fill",
+            "q": "Заполни пропуск: 10:01 ошибка → 10:03 повтор → ___ успех",
+            "key": "10:04",
+            "hint": ""
+          }
+        ],
+        "level": 5
+      },
+      {
+        "id": "security-10",
+        "name": "Проект · Восстановление",
+        "body": "На учебном стенде восстанови последовательность безопасной проверки копии. Не меняй исходный образ и рабочую систему.",
+        "example": "Учебный архив и изолированная площадка",
+        "steps": [
+          {
+            "type": "choice",
+            "q": "Как проверить пригодность резервной копии?",
+            "answers": [
+              "Пробное восстановление отдельно",
+              "Перезапись рабочей системы",
+              "Проверка имени архива"
+            ],
+            "key": "Пробное восстановление отдельно"
+          },
+          {
+            "type": "order",
+            "q": "Собери план восстановления",
+            "key": "Копия|Изоляция|Восстановление|Проверка",
+            "answers": [
+              "Проверка",
+              "Копия",
+              "Восстановление",
+              "Изоляция"
+            ]
+          }
+        ],
+        "project": true,
+        "level": 5
+      }
+    ],
+    "quiz": [
+      {
+        "skill": "Сети",
+        "q": "Что сопоставляет домен с адресом?",
+        "key": "DNS",
+        "answers": [
+          "DNS",
+          "CSS",
+          "HTML"
+        ]
+      },
+      {
+        "skill": "Linux",
+        "q": "Какая буква означает право записи?",
+        "key": "w",
+        "answers": [
+          "w",
+          "x",
+          "r"
+        ]
+      },
+      {
+        "skill": "HTTP",
+        "q": "Что означает 404?",
+        "key": "Не найдено",
+        "answers": [
+          "Не найдено",
+          "Успех",
+          "Перенаправление"
+        ]
+      },
+      {
+        "skill": "Вход",
+        "q": "Как усилить парольный вход?",
+        "key": "Второй фактор",
+        "answers": [
+          "Второй фактор",
+          "Повтор пароля",
+          "Общее имя"
+        ]
+      },
+      {
+        "skill": "Права",
+        "q": "Какой доступ нужен сотруднику?",
+        "key": "Минимально необходимый",
+        "answers": [
+          "Минимально необходимый",
+          "Все права",
+          "Права администратора"
+        ]
+      }
+    ]
+  }
+]

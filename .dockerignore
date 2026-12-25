@@ -1,5 +1,7 @@
 **/__pycache__
 **/*.pyc
+**/*.cwasm
+**/dist
 **/.venv
 **/node_modules
 **/.env

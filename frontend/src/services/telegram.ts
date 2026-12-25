@@ -1,7 +1,7 @@
 type BackButton = { show(): void; hide(): void; onClick(cb: () => void): void; offClick(cb: () => void): void };
 type WebApp = {
   initData: string; ready(): void; expand(): void; BackButton: BackButton;
-  initDataUnsafe?: { user?: { language_code?: string } };
+  initDataUnsafe?: { user?: { language_code?: string; photo_url?: string; username?: string } };
   showConfirm?: (message: string, cb: (ok: boolean) => void) => void;
   isVersionAtLeast?: (v: string) => boolean;
 };

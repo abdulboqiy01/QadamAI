@@ -2,7 +2,10 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import (
+    Attempt,
+    Award,
     Conversation,
+    Learner,
     Message,
     Plan,
     PlanDraft,
@@ -28,6 +31,9 @@ async def export_data(db: AsyncSession, user: User) -> dict:
     return {
         "user": {"language": user.language, "timezone": user.timezone,
                  "display_name": user.display_name, "memory_consent": user.memory_consent},
+        "learning": await rows(Learner, Learner.user_id==user.id),
+        "attempts": await rows(Attempt, Attempt.user_id==user.id),
+        "awards": await rows(Award, Award.user_id==user.id),
         "memories": await rows(UserMemory, UserMemory.user_id == user.id),
         "conversations": await rows(Conversation, Conversation.user_id == user.id),
         "messages": await rows(Message, Message.conversation_id.in_(own)),

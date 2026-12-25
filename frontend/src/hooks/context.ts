@@ -3,7 +3,7 @@ import type { Key } from "../i18n";
 import type { Assistant, Draft, Lang, User } from "../types";
 
 export type Route =
-  | { name: "home" | "assistants" | "plans" | "tasks" | "reminders" | "profile" | "settings" }
+  | { name: "tools" | "home" | "assistants" | "plans" | "tasks" | "reminders" | "profile" | "settings" }
   | { name: "chat"; id: string; assistant: string }
   | { name: "plan"; id: string }
   | { name: "draft"; draft: Draft };

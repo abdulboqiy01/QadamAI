@@ -7,6 +7,7 @@ name = "qadamai-backend"
 version = "1.0.0"
 requires-python = ">=3.12"
 dependencies = [
+  "wasmtime==51.0.0",
   "defusedxml>=0.7,<1",
   "aiogram>=3.20,<4",
   "alembic>=1.13,<2",
@@ -24,6 +25,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.3", "pytest-asyncio>=1.0", "ruff>=0.6"]
+
+[tool.setuptools.package-data]
+"app.learning" = ["catalog.json"]
 
 [tool.setuptools.packages.find]
 include = ["app*"]

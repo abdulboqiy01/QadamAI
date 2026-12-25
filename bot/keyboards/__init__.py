@@ -46,6 +46,7 @@ def main_menu(lang):
     from aiogram.types import KeyboardButton, ReplyKeyboardMarkup
 
     keys = [KeyboardButton(text=t(k, lang)) for k in MENU]
-    return ReplyKeyboardMarkup(
-        keyboard=[keys[:2], keys[2:4], keys[4:6], keys[6:]], resize_keyboard=True
-    )
+    rows = [keys[:2], keys[2:4], keys[4:6], keys[6:]]
+    if settings.webapp_ready:
+        rows.insert(0,[KeyboardButton(text=t("open_app",lang), web_app=WebAppInfo(url=settings.webapp_url))])
+    return ReplyKeyboardMarkup(keyboard=rows,resize_keyboard=True)

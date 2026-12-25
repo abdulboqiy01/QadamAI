@@ -30,7 +30,7 @@ async function raw(method: string, path: string, body?: unknown): Promise<Respon
   return response;
 }
 
-async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
+export async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
   const response = await raw(method, path, body);
   return (response.status === 204 ? undefined : await response.json()) as T;
 }
