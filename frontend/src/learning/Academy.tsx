@@ -13,14 +13,12 @@ import {
   ChevronRight,
   ChevronLeft,
   Check,
-  LockKeyhole,
   Star,
   Goal,
   Settings,
   Clock3,
   Target,
   GraduationCap,
-  Play,
   Sparkles,
   CalendarDays,
   MessagesSquare,
@@ -30,13 +28,13 @@ import {
 import { useLoad, codeOf } from "../hooks/useLoad";
 import { useApp } from "../hooks/context";
 import { webApp } from "../services/telegram";
-import { Buddy, Stamp } from "./Art";
+import Roadmap from "./Roadmap";
+import { Summit, Stamp } from "./Art";
 import {
   courses,
   profile,
   send,
   complete,
-  route,
   nextLesson,
   type Action,
   type Course,
@@ -45,12 +43,7 @@ import {
 } from "./model";
 import Player from "./Player";
 
-const tabs = [House, BookOpen, Map, Trophy, UserRound];
-const labels = {
-  ru: ["Главная", "Курсы", "Мой путь", "Награды", "Профиль"],
-  en: ["Home", "Courses", "Learn", "Awards", "Profile"],
-  uz: ["Asosiy", "Kurslar", "Yo‘lim", "Yutuqlar", "Profil"],
-};
+const tabs = [House, Map, BookOpen, Sparkles, UserRound];
 function Bar({ value }: { value: number }) {
   return (
     <div
@@ -133,8 +126,14 @@ function Card({
     </button>
   );
 }
-export function CatalogPreview({ message }: { message: string }) {
-  const list = useLoad(courses),
+export function CatalogPreview({
+  message,
+  lang,
+}: {
+  message: string;
+  lang: Lang;
+}) {
+  const list = useLoad(() => courses(lang)),
     [selected, set] = useState<Course>();
   return (
     <main className="academy preview">
@@ -142,35 +141,34 @@ export function CatalogPreview({ message }: { message: string }) {
       <section className="banner">
         <div>
           <span className="eyebrow">QADAM ACADEMY</span>
-          <h1>Чему научимся сегодня?</h1>
+          <h1>{dict[lang].studyPick}</h1>
           <p>{message}</p>
           <a className="cta" href="https://t.me/qadamuzaibot">
-            Открыть в Telegram <ArrowRight />
+            Telegram <ArrowRight />
           </a>
         </div>
-        <Buddy mood="wave" />
+        <Summit />
       </section>
       {selected ? (
         <article className="panel">
           <button className="soft" onClick={() => set(undefined)}>
-            ← Все курсы
+            ← {dict[lang].studyAll}
           </button>
           <h1>{selected.title}</h1>
           <p>{selected.description}</p>
-          {selected.lessons.map((l, i) => (
-            <details key={l.id}>
-              <summary>
-                {i + 1}. {l.name}
-              </summary>
-              <p>{l.body}</p>
-              <pre>{l.example}</pre>
-            </details>
+          <h2>{dict[lang].studyUnits}</h2>
+          {(selected.units ?? selected.levels).map((v, i) => (
+            <div className="choice" key={v}>
+              <b>{i + 1}</b>
+              {v}
+            </div>
           ))}
         </article>
       ) : (
         <div className="cards">
           {list.data?.map((c) => (
             <Card
+              lang={lang}
               c={c}
               key={c.id}
               open={() => {
@@ -181,11 +179,12 @@ export function CatalogPreview({ message }: { message: string }) {
           ))}
         </div>
       )}
-      {list.error && <button onClick={list.reload}>Обновить каталог</button>}
+      {list.error && <button onClick={list.reload}>{dict[lang].retry}</button>}
     </main>
   );
 }
 type Screen =
+  | "tutor"
   | "mine"
   | "home"
   | "courses"
@@ -197,11 +196,18 @@ type Screen =
   | "score"
   | "lesson"
   | "words";
-const screens: Screen[] = ["home", "courses", "path", "badges", "profile"];
+const screens: Screen[] = ["home", "path", "courses", "tutor", "profile"];
 export default function Academy() {
   const { user, go, t, lang } = useApp();
+  const labels = [
+    t("studyHome"),
+    t("studyRoadShort"),
+    t("studyCourses"),
+    t("studyTutorShort"),
+    t("profile"),
+  ];
   const load = useLoad(async () => {
-    const [items, p] = await Promise.all([courses(), profile()]);
+    const [items, p] = await Promise.all([courses(lang), profile()]);
     return { items, p };
   });
   const entry = new URLSearchParams(location.search).get("qadam");
@@ -277,11 +283,11 @@ export default function Academy() {
       <main className="academy">
         <Logo />
         <section className="panel">
-          <Buddy mood="think" />
-          <h2>Не удалось открыть курсы</h2>
-          <button onClick={load.reload}>Попробовать снова</button>
+          <BookOpen />
+          <h2>{t("studyError")}</h2>
+          <button onClick={load.reload}>{t("retry")}</button>
           <button className="soft" onClick={() => go({ name: "tools" })}>
-            Мои инструменты
+            {t("studyTools")}
           </button>
         </section>
       </main>
@@ -315,18 +321,7 @@ export default function Academy() {
     } catch (e) {
       const code = codeOf(e);
       if (code === "lesson_changed") void load.reload();
-      fail(
-        (
-          {
-            runner_unavailable: "Исполнитель Python не подключён.",
-            rate_limited: "Слишком много запросов. Подожди минуту.",
-            lesson_changed: "Прогресс обновился. Открой урок ещё раз.",
-            invalid_input:
-              "Проверь формат ответа. Не отправляй ключи и пароли.",
-            ai_unavailable: "Наставник временно недоступен.",
-          } as Record<string, string>
-        )[code] || "Не удалось выполнить запрос. Попробуй снова.",
-      );
+      fail(code === "runner_unavailable" ? t("studyOffline") : t("studyError"));
     } finally {
       running.current = false;
       wait(false);
@@ -347,7 +342,11 @@ export default function Academy() {
   const test = p.tests[c.id],
     q = c.quiz[quiz.length];
   const count = Object.values(p.progress).filter((x) => x.done).length;
-  const target = active.includes(c) ? c : active[0];
+  const target =
+    (screen === "home" ? active.find((x) => x.id === p.active) : undefined) ||
+    (active.includes(c)
+      ? c
+      : active.find((x) => x.id === p.active) || active[0]);
   const recommended = target && nextLesson(target, p);
   const stats = (
     <div className="panel score">
@@ -377,7 +376,7 @@ export default function Academy() {
       {p.streak}
     </span>
   );
-  const name = user.display_name?.split(" ")[0] || "друг";
+  const name = user.display_name?.split(" ")[0] || "QadamAI";
   const avatar = webApp()?.initDataUnsafe?.user?.photo_url;
   const face = (
     <span className="face">
@@ -390,29 +389,31 @@ export default function Academy() {
   );
   return (
     <main className="academy">
-      <header className="flex">
-        {screen === "home" ? (
-          <Logo />
-        ) : (
-          <button className="back" onClick={back}>
-            <ChevronLeft /> {t("navBack")}
-          </button>
-        )}
-        <div className="lineup">
-          {streak}
-          <span className="pill energy">
-            <Zap fill="#ffd050" />
-            <Count n={p.xp} /> XP
-          </span>
-          <button
-            className="bare"
-            aria-label="Профиль"
-            onClick={() => move("profile")}
-          >
-            {face}
-          </button>
-        </div>
-      </header>
+      {screen !== "lesson" && (
+        <header className="flex">
+          {screen === "home" ? (
+            <Logo />
+          ) : (
+            <button className="back" onClick={back}>
+              <ChevronLeft /> {t("navBack")}
+            </button>
+          )}
+          <div className="lineup">
+            {streak}
+            <span className="pill energy">
+              <Zap fill="#ffd050" />
+              <Count n={p.xp} /> XP
+            </span>
+            <button
+              className="bare"
+              aria-label={t("profile")}
+              onClick={() => move("profile")}
+            >
+              {face}
+            </button>
+          </div>
+        </header>
+      )}
       {error && (
         <button className="warn" onClick={() => fail("")}>
           {error} ×
@@ -421,89 +422,112 @@ export default function Academy() {
       <section key={screen + lid} className="scene">
         {screen === "home" && (
           <>
-            <div className="flex greet">
+            <div className="flex">
               <h1>
-                {lang === "en" ? "Hi" : lang === "uz" ? "Salom" : "Привет"},{" "}
-                {name}!
+                {t("hello")}, {name}
               </h1>
-              <span className="rank">
-                <Star fill="#ffce5b" />
-                {p.rank}
-              </span>
+              <span className="levelTag">{p.rank}</span>
             </div>
-            <section className="banner">
-              <div>
-                <span className="eyebrow">
-                  {recommended ? "СЛЕДУЮЩИЙ УРОК" : "ТВОЙ ПУТЬ"}
-                </span>
+            <section className="hero">
+              <Summit />
+              <div className="heroCopy">
+                <small>{target ? target.title : "QADAMAI"}</small>
                 <h1>
-                  {recommended?.name ||
-                    (active.length
-                      ? "Выбери новую цель"
-                      : "Начни с одного шага")}
+                  {target
+                    ? recommended?.name || t("studyCourseDone")
+                    : t("studyPick")}
                 </h1>
-                <p>
-                  {recommended
-                    ? target.title + " · 6 мин"
-                    : "Короткие уроки, практика и личный наставник."}
-                </p>
+                {target ? (
+                  <div className="heroMeter">
+                    <Bar
+                      value={
+                        (complete(target, p) * 100) / target.lessons.length
+                      }
+                    />
+                    <strong>
+                      {Math.round(
+                        (complete(target, p) * 100) / target.lessons.length,
+                      )}
+                      %
+                    </strong>
+                  </div>
+                ) : (
+                  <p>{t("courseIntro")}</p>
+                )}
                 <button
                   className="cta"
                   onClick={() => {
-                    if (recommended) {
-                      choose(target.id);
-                      play(recommended);
-                    } else move("courses");
+                    if (!target) return move("courses");
+                    choose(target.id);
+                    if (recommended) play(recommended);
+                    else move("path");
                   }}
                 >
-                  {recommended ? "Продолжить" : "Выбрать курс"}
+                  {target
+                    ? recommended
+                      ? t("studyContinue")
+                      : t("studyReplay")
+                    : t("exploreCourses")}
                   <ArrowRight />
                 </button>
               </div>
-              <Buddy mood="wave" />
             </section>
-            <div className="daily">
-              <button className="panel" onClick={() => move("profile")}>
-                <span className="tileicon">
+            <div className="dailyGrid">
+              <button
+                className="panel daily"
+                onClick={() => {
+                  move("profile");
+                  requestAnimationFrame(() =>
+                    document
+                      .getElementById("goal")
+                      ?.scrollIntoView({ block: "center" }),
+                  );
+                }}
+              >
+                <div className="flex">
                   <Goal />
-                </span>
-                <div>
-                  <strong>Цель на день</strong>
-                  <small>
-                    {today} из {p.goal} уроков
-                  </small>
-                  <Bar value={(today * 100) / p.goal} />
+                  {t("studyGoal")}
+                  <ChevronRight size={16} />
                 </div>
+                <b>
+                  {t("studyToday")} · {today}/{p.goal}
+                </b>
+                <Bar value={Math.min(100, (today * 100) / p.goal)} />
               </button>
               <button
-                className="panel"
-                onClick={() => (target ? select(target) : move("courses"))}
+                className="panel daily"
+                onClick={() => move(today ? "badges" : "path")}
               >
-                <span className="tileicon sun">
+                <div className="flex">
                   <Zap />
-                </span>
-                <div>
-                  <strong>Задание дня</strong>
-                  <small>
-                    {today ? "Выполнено · +25 XP" : "Пройди урок · +25 XP"}
-                  </small>
+                  {t("studyChallenge")}
+                  <ChevronRight size={16} />
                 </div>
+                <b>{today ? t("studyDone") : t("studyTask")}</b>
+                <small>
+                  {today ? "✓ " : ""}+{p.challengeXP} XP
+                </small>
               </button>
             </div>
             <div className="flex">
-              <h2>{active.length ? "Мои курсы" : "Выбери направление"}</h2>
+              <h2>{active.length ? t("myCourses") : t("studyPick")}</h2>
               <button className="bare" onClick={() => move("courses")}>
-                Все курсы <ChevronRight />
+                {t("studyAll")}
+                <ChevronRight size={16} />
               </button>
             </div>
             {cards(active.length ? active : items)}
-            {stats}
-            <button className="panel flex" onClick={() => move("badges")}>
-              <Trophy />
+            <button className="panel summary" onClick={() => move("badges")}>
+              <div className="lineup">
+                <Trophy />
+                <h2>{t("studyRecent")}</h2>
+              </div>
               {p.badges.length
-                ? p.achievements[p.badges.at(-1)!]
-                : "Первый урок откроет награду"}
-              <ChevronRight />
+                ? p.badges
+                    .slice(-3)
+                    .reverse()
+                    .map((i) => <span key={i}>{p.achievements[i]}</span>)
+                : t("studyFirst")}
             </button>
           </>
         )}
@@ -515,14 +539,19 @@ export default function Academy() {
             ) : (
               <p>{mentor ? t("mentorIntro") : t("noCourses")}</p>
             )}
-            <button onClick={() => move("courses")}>
+            <button className="cta" onClick={() => move("courses")}>
               {t("exploreCourses")}
             </button>
           </>
         )}
         {screen === "courses" && (
           <>
-            <h1>{labels[lang][1]}</h1>
+            <div className="flex">
+              <h1>{t("studyAll")}</h1>
+              <button className="bare" onClick={() => move("mine")}>
+                {t("myCourses")}
+              </button>
+            </div>
             <p>{t("courseIntro")}</p>
             {cards(items)}
           </>
@@ -533,11 +562,34 @@ export default function Academy() {
               <div>
                 <h1>{c.title}</h1>
                 <p>{c.description}</p>
-                <small>{c.lessons.length} уроков · итоговый проект</small>
+                <small>
+                  {c.lessons.length} {t("courseLesson")} · {t("studyProject")}
+                </small>
               </div>
-              <Buddy mood="think" />
+              <Stamp id={c.id} />
             </div>
-            <h2>Что ты уже умеешь?</h2>
+            <details className="panel">
+              <summary>{t("studyUnits")}</summary>
+              {c.lessons.map((v, i) => (
+                <p key={v.id}>
+                  {i + 1}. {v.name}
+                </p>
+              ))}
+              <div className="notice">
+                <b>{t("studyLater")}</b>
+                <p>
+                  {c.id === "security"
+                    ? t("studySecuritySoon")
+                    : c.id === "python"
+                      ? t("studyPythonSoon")
+                      : c.id === "english"
+                        ? t("studyEnglishSoon")
+                        : t("studyFrontendSoon")}
+                </p>
+              </div>
+            </details>
+            <h2>{t("studyChoose")}</h2>
+            <p>{t("studyIntroHelp")}</p>
             {c.levels.map((v, i) => (
               <button
                 className={"choice " + (level === i + 1 ? "selected" : "")}
@@ -554,7 +606,7 @@ export default function Academy() {
               disabled={busy}
               onClick={() => enroll(level)}
             >
-              Начать с этого уровня <ArrowRight />
+              {t("studyEnroll")} <ArrowRight />
             </button>
             <button
               className="soft"
@@ -563,11 +615,11 @@ export default function Academy() {
                 move("quiz");
               }}
             >
-              Проверить уровень · {c.quiz.length} вопросов
+              {t("studyAssess")} · {c.quiz.length}
             </button>
             {test && (
               <button className="bare" onClick={() => move("score")}>
-                Последняя оценка · {test.score}%
+                {t("studyLast")} · {test.score}%
               </button>
             )}
           </>
@@ -600,7 +652,7 @@ export default function Academy() {
               ))}
             </article>
             <button className="bare" onClick={() => enroll(level)}>
-              Пропустить тест
+              {t("studySkip")}
             </button>
           </>
         )}
@@ -610,9 +662,11 @@ export default function Academy() {
               <div>
                 <h1>{test.score}%</h1>
                 <strong>{c.levels[test.level - 1]}</strong>
-                <p>Начни с «{c.lessons[c.starts[test.level - 1]].name}»</p>
+                <p>
+                  {t("studyNext")} «{c.lessons[c.starts[test.level - 1]].name}»
+                </p>
               </div>
-              <Buddy mood="win" />
+              <Trophy />
             </section>
             <article className="panel">
               {Object.entries(test.sections).map(([s, v]) => (
@@ -620,128 +674,73 @@ export default function Academy() {
                   {s} · {v}%
                 </strong>
               ))}
-              <h2>Получилось</h2>
-              <p>{test.known.join(" · ") || "Всё впереди!"}</p>
-              <h2>Повторить</h2>
-              <p>{test.practice.join(" · ") || "Можно перейти к практике"}</p>
-              <small>Приблизительная оценка, не сертификат.</small>
+              <h2>{t("studyDone")}</h2>
+              <p>{test.known.join(" · ") || "—"}</p>
+              <h2>{t("studyReplay")}</h2>
+              <p>{test.practice.join(" · ") || "—"}</p>
             </article>
             <button className="cta" onClick={() => enroll(test.level)}>
-              Принять рекомендацию
+              {t("studyUse")}
             </button>
             <button className="soft" onClick={() => enroll(level)}>
-              Оставить свой выбор
+              {t("studyOwn")}
             </button>
           </>
         )}
-        {screen === "path" &&
-          (!active.length ? (
-            <>
-              <h1>Мой путь</h1>
-              <div className="banner">
-                <div>Добавь курс, чтобы открыть первый урок.</div>
-                <Buddy />
-              </div>
-              {cards(items)}
-            </>
+        {(screen === "path" || screen === "tutor") &&
+          (!target ? (
+            <article className="panel">
+              <h1>{screen === "tutor" ? t("mentorTitle") : t("studyRoad")}</h1>
+              <p>{screen === "tutor" ? t("mentorIntro") : t("noCourses")}</p>
+              <button className="cta" onClick={() => move("courses")}>
+                {t("exploreCourses")}
+              </button>
+            </article>
+          ) : screen === "path" ? (
+            <Roadmap
+              course={target}
+              p={p}
+              active={active}
+              select={select}
+              play={(lesson) => {
+                choose(target.id);
+                play(lesson);
+              }}
+              words={() => {
+                choose(target.id);
+                move("words");
+              }}
+            />
           ) : (
             <>
-              <div className="lineup scroll">
-                {active.map((x) => (
-                  <button
-                    className={x === target ? "cta" : "soft"}
-                    key={x.id}
-                    onClick={() => select(x)}
-                  >
-                    {x.title}
-                  </button>
-                ))}
-              </div>
               <div className="panel">
-                <div className="flex">
-                  <h1>{target.title}</h1>
-                  <button
-                    aria-label="Сменить уровень"
-                    className="soft"
-                    onClick={() => select(target, true)}
-                  >
-                    <Settings />
-                  </button>
+                <div className="lineup">
+                  <Sparkles />
+                  <h1>{t("mentorTitle")}</h1>
                 </div>
-                <small>
-                  {target.levels[p.enrolled[target.id] - 1]} ·{" "}
-                  {complete(target, p)}/{target.lessons.length}
-                </small>
-                <Bar
-                  value={(complete(target, p) * 100) / target.lessons.length}
-                />
-                {target.words && (
+                <p>{t("mentorOffer")}</p>
+              </div>
+              {active.map((x) => {
+                const lesson = nextLesson(x, p) || x.lessons[0];
+                return (
                   <button
-                    className="soft"
+                    className="panel mentorCard"
+                    key={x.id}
                     onClick={() => {
-                      choose(target.id);
-                      move("words");
+                      choose(x.id);
+                      setMentor(true);
+                      play(lesson);
                     }}
                   >
-                    Повторить слова
+                    <Stamp id={x.id} />
+                    <span>
+                      <b>{x.title}</b>
+                      <small>{lesson.name}</small>
+                    </span>
+                    <ChevronRight />
                   </button>
-                )}
-              </div>
-              {!recommended && (
-                <h2>Курс пройден! Уроки доступны для повторения.</h2>
-              )}
-              <div className="road">
-                {route(target, p).map((x, i, all) => {
-                  const a = p.progress[x.id],
-                    live = x === recommended,
-                    locked = !a?.done && !live;
-                  return (
-                    <div key={x.id}>
-                      {all[i - 1]?.level !== x.level && (
-                        <h3>
-                          Блок {x.level} · {target.levels[x.level - 1]}
-                        </h3>
-                      )}
-                      <button
-                        className={
-                          "node " + (live ? "live" : a?.done ? "passed" : "")
-                        }
-                        disabled={locked}
-                        onClick={() => {
-                          choose(target.id);
-                          play(x);
-                        }}
-                      >
-                        <i>
-                          {locked ? (
-                            <LockKeyhole />
-                          ) : live ? (
-                            <Play fill="white" />
-                          ) : a?.perfect ? (
-                            <Star fill="white" />
-                          ) : (
-                            <Check />
-                          )}
-                        </i>
-                        <div>
-                          {x.name}
-                          <small>
-                            {locked
-                              ? "После урока «" + all[i - 1]?.name + "»"
-                              : live
-                                ? a
-                                  ? "Продолжить"
-                                  : "Начать"
-                                : a?.perfect
-                                  ? "Освоено"
-                                  : "Пройдено"}
-                          </small>
-                        </div>
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
+                );
+              })}
             </>
           ))}
         {screen === "words" && <Words c={c} p={p} action={action} />}
@@ -759,12 +758,12 @@ export default function Academy() {
           <>
             <div className="banner">
               <div>
-                <h1>{labels[lang][3]}</h1>
+                <h1>{t("studyBadges")}</h1>
                 <p>
-                  {p.badges.length} из {p.achievements.length} открыто
+                  {p.badges.length} / {p.achievements.length}
                 </p>
               </div>
-              <Buddy mood="congrats" />
+              <Trophy />
             </div>
             {stats}
             <div className="medals">
@@ -782,7 +781,7 @@ export default function Academy() {
                     </i>
                     {a}
                     <small>
-                      {p.badges.includes(i) ? "Получено" : "Закрыто"}
+                      {p.badges.includes(i) ? t("studyDone") : t("studyLocked")}
                     </small>
                   </div>
                 );
@@ -797,15 +796,18 @@ export default function Academy() {
                 {face}
                 <h1>{user.display_name}</h1>
               </div>
-              <small>{user.timezone}</small>
               <h2>
-                {count} уроков · {active.length} курсов · {p.badges.length}{" "}
-                наград
+                {t("studyLessons")} · {count}　 {labels[2]} · {active.length}
               </h2>
+              <button className="soft" onClick={() => move("badges")}>
+                <Trophy />
+                {t("studyBadges")} · {p.badges.length}/{p.achievements.length}
+              </button>
+              <small>{user.timezone}</small>
             </div>
             {stats}
             <div className="panel">
-              <h2>Активность за 28 дней</h2>
+              <h2>{t("studyCalendar")}</h2>
               <div className="calendar">
                 {Array.from({ length: 28 }, (_, i) => {
                   const d = new Date(Date.parse(p.today) + (i - 27) * 86400000)
@@ -823,7 +825,7 @@ export default function Academy() {
                 })}
               </div>
               <small>
-                Серия: {p.streak} · Рекорд: {p.longest}
+                {t("studySeries")} {p.streak} · {t("studyBest")} {p.longest}
               </small>
               <label>
                 {t("dailyLessons")}
@@ -856,10 +858,10 @@ export default function Academy() {
                 onClick={() => go({ name: "reminders" })}
               >
                 <Bell />
-                Напомнить об учёбе
+                {t("reminders")}
               </button>
             </div>
-            <h2>Мои инструменты</h2>
+            <h2>{t("studyTools")}</h2>
             {(
               [
                 "assistants",
@@ -888,9 +890,9 @@ export default function Academy() {
                 >
                   <Icon />
                   {key === "tools"
-                    ? "AI-планировщик"
+                    ? t("studyTools")
                     : key === "profile"
-                      ? "Управление аккаунтом"
+                      ? t("profile")
                       : t(key)}
                   <ChevronRight />
                 </button>
@@ -900,29 +902,39 @@ export default function Academy() {
           </>
         )}
       </section>
-      <nav className="dock">
-        {tabs.map((Icon, i) => (
-          <button
-            key={i}
-            className={
-              (screens.indexOf(screen) < 0 ? 2 : screens.indexOf(screen)) === i
-                ? "on"
-                : ""
-            }
-            onClick={() => {
-              if (i === 2) choose(p.active);
-              move(screens[i]);
-            }}
-          >
-            <Icon />
-            {labels[lang][i]}
-          </button>
-        ))}
-      </nav>
+      {screen !== "lesson" && (
+        <nav className="dock">
+          {tabs.map((Icon, i) => {
+            const current =
+              screen === "mine"
+                ? "courses"
+                : screen === "badges"
+                  ? "profile"
+                  : screen === "words"
+                    ? "path"
+                    : screens.includes(screen)
+                      ? screen
+                      : "courses";
+            return (
+              <button
+                key={i}
+                aria-current={current === screens[i] ? "page" : undefined}
+                className={current === screens[i] ? "on" : ""}
+                onClick={() => move(screens[i])}
+              >
+                <Icon />
+                {labels[i]}
+              </button>
+            );
+          })}
+        </nav>
+      )}
     </main>
   );
 }
 function Words({ p, c, action }: { p: Profile; c: Course; action: Action }) {
+  const { t } = useApp();
+  const [flip, turn] = useState(false);
   const [input, set] = useState(""),
     [feedback, show] = useState("");
   const idx = c.words!.findIndex(
@@ -931,11 +943,11 @@ function Words({ p, c, action }: { p: Profile; c: Course; action: Action }) {
   return (
     <section className="panel">
       <CalendarDays />
-      <h1>Карточки</h1>
+      <h1>{t("studyWords")}</h1>
       {feedback && <p>{feedback}</p>}
       {idx === -1 ? (
         <p>
-          На сегодня всё. Следующее повторение —{" "}
+          {t("studyAgain")} ·{" "}
           {
             Object.values(p.reviews)
               .map((x) => x.due)
@@ -945,9 +957,12 @@ function Words({ p, c, action }: { p: Profile; c: Course; action: Action }) {
         </p>
       ) : (
         <>
-          <h2>{c.words![idx].split("|")[1]}</h2>
+          <button className="flashCard" onClick={() => turn(!flip)}>
+            <small>{t("studyShow")}</small>
+            <h2>{c.words![idx].split("|")[flip ? 0 : 1]}</h2>
+          </button>
           <input
-            placeholder="Напиши по-английски"
+            placeholder="English"
             value={input}
             onChange={(e) => set(e.target.value)}
           />
@@ -956,12 +971,17 @@ function Words({ p, c, action }: { p: Profile; c: Course; action: Action }) {
             onClick={async () => {
               const r = await action("review", { step: idx, value: input });
               if (r) {
-                show((r.ok ? "Верно! " : "Запомни: ") + r.output);
+                turn(false);
+                show(
+                  (r.ok ? t("studyCorrect") : t("studyReview")) +
+                    " · " +
+                    r.output,
+                );
                 set("");
               }
             }}
           >
-            Проверить
+            {t("studyVerify")}
           </button>
         </>
       )}

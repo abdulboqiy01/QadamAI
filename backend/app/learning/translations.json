@@ -1,0 +1,1354 @@
+{
+  "Кибербезопасность": [
+    "Cybersecurity",
+    "Kiberxavfsizlik"
+  ],
+  "Ошибка": [
+    "Error",
+    "Xato"
+  ],
+  "Из проверенной сессии": [
+    "Verified session",
+    "Tasdiqlangan sessiyadan"
+  ],
+  "Из поля формы": [
+    "Form field",
+    "Forma maydonidan"
+  ],
+  "Из названия заметки": [
+    "Note title",
+    "Qayd sarlavhasidan"
+  ],
+  "Вернуть 503 в readiness": [
+    "Return 503",
+    "503 qaytarish"
+  ],
+  "Всегда отвечать 200": [
+    "Always return 200",
+    "Har doim 200 qaytarish"
+  ],
+  "Удалить данные": [
+    "Delete data",
+    "Ma’lumotni o‘chirish"
+  ],
+  "стол": [
+    "Writing surface",
+    "stol"
+  ],
+  "ручка": [
+    "Writing tool",
+    "ruchka"
+  ],
+  "книга": [
+    "Reading material",
+    "kitob"
+  ],
+  "Только строку": [
+    "Only a string",
+    "Faqat satr"
+  ],
+  "Всегда null": [
+    "Always null",
+    "Doim null"
+  ],
+  "Вне обработчика": [
+    "Outside the handler",
+    "Ishlovchidan tashqarida"
+  ],
+  "Внутри обработчика с обнулением": [
+    "Reset inside the handler",
+    "Ishlovchi ichida nolga tushirish"
+  ],
+  "В названии события": [
+    "Event name",
+    "Hodisa nomida"
+  ],
+  "Проверенное восстановление из копии": [
+    "Tested backup recovery",
+    "Sinovdan o‘tgan zaxiradan tiklash"
+  ],
+  "Смена цвета экрана": [
+    "Change screen color",
+    "Ekran rangini o‘zgartirish"
+  ],
+  "Скрытый ярлык": [
+    "A hidden shortcut",
+    "Yashirin yorliq"
+  ],
+  "Закрыть страницу и проверить адрес": [
+    "Close the page and check the URL",
+    "Sahifani yopib manzilni tekshirish"
+  ],
+  "Ввести пароль": [
+    "Enter a password",
+    "Parol kiritish"
+  ],
+  "Игнорировать предупреждение": [
+    "Ignore the warning",
+    "Ogohlantirishni e’tiborsiz qoldirish"
+  ],
+  "Авторизация": [
+    "Authorization",
+    "Avtorizatsiya"
+  ],
+  "Сжатие": [
+    "Compression",
+    "Siqish"
+  ],
+  "Проверка подписи доверенным ключом": [
+    "Verify signature with a trusted key",
+    "Imzoni ishonchli kalit bilan tekshirish"
+  ],
+  "Размер файла": [
+    "File size",
+    "Fayl hajmi"
+  ],
+  "Расширение файла": [
+    "File extension",
+    "Fayl kengaytmasi"
+  ],
+  "Проверенную копию и план возврата": [
+    "Tested backup and rollback plan",
+    "Sinalgan nusxa va qaytarish rejasi"
+  ],
+  "Общую учётную запись": [
+    "A shared account",
+    "Umumiy hisob"
+  ],
+  "Отключение журналов": [
+    "Disable logging",
+    "Jurnalni o‘chirish"
+  ],
+  "Копирование завершилось ошибкой": [
+    "The backup failed",
+    "Nusxalashda xato"
+  ],
+  "Данные удалены": [
+    "Data was deleted",
+    "Ma’lumot o‘chirilgan"
+  ],
+  "Сервис взломан": [
+    "Service compromised",
+    "Xizmat buzilgan"
+  ],
+  "3 минуты": [
+    "3 minutes",
+    "3 daqiqa"
+  ],
+  "4 минуты": [
+    "4 minutes",
+    "4 daqiqa"
+  ],
+  "1 минута": [
+    "1 minute",
+    "1 daqiqa"
+  ],
+  "Пробное восстановление отдельно": [
+    "Separate test restore",
+    "Alohida sinov tiklashi"
+  ],
+  "Перезапись рабочей системы": [
+    "Overwrite production",
+    "Ishlayotgan tizimga yozish"
+  ],
+  "Проверка имени архива": [
+    "Check the archive name",
+    "Arxiv nomini tekshirish"
+  ],
+  "Проверка": [
+    "Verification",
+    "Tekshirish"
+  ],
+  "Копия": [
+    "Backup",
+    "Nusxa"
+  ],
+  "Восстановление": [
+    "Restore",
+    "Tiklash"
+  ],
+  "Изоляция": [
+    "Isolation",
+    "Ajratish"
+  ],
+  "На сервере": [
+    "Server",
+    "Serverda"
+  ],
+  "В CSS": [
+    "CSS",
+    "CSS da"
+  ],
+  "В URL": [
+    "URL",
+    "URL da"
+  ],
+  "Не найдено": [
+    "Not found",
+    "Topilmadi"
+  ],
+  "Успех": [
+    "Success",
+    "Muvaffaqiyat"
+  ],
+  "Перенаправление": [
+    "Redirect",
+    "Yo‘naltirish"
+  ],
+  "Второй фактор": [
+    "Second factor",
+    "Ikkinchi omil"
+  ],
+  "Повтор пароля": [
+    "Repeat password",
+    "Parolni takrorlash"
+  ],
+  "Общее имя": [
+    "Shared name",
+    "Umumiy nom"
+  ],
+  "Минимально необходимый": [
+    "Least privilege",
+    "Minimal zarur huquqlar"
+  ],
+  "Все права": [
+    "Full access",
+    "To‘liq huquqlar"
+  ],
+  "Права администратора": [
+    "Admin rights",
+    "Administrator huquqlari"
+  ],
+  "x = 3; x += 2. Чему равен x?": [
+    "x = 3; x += 2. x = ?",
+    "x = 3; x += 2. x = ?"
+  ],
+  "Какой тип имеет 3.5?": [
+    "Type of 3.5?",
+    "3.5 turi?"
+  ],
+  "Что вернёт 2 > 3?": [
+    "2 > 3 = ?",
+    "2 > 3 = ?"
+  ],
+  "Сколько шагов в range(2, 6)?": [
+    "How many iterations in range(2, 6)?",
+    "range(2, 6) necha qadam?"
+  ],
+  "Что вернёт def f(n): return n*2 при f(4)?": [
+    "def f(n): return n*2. f(4) = ?",
+    "def f(n): return n*2. f(4) = ?"
+  ],
+  "Какая коллекция хранит уникальные элементы?": [
+    "Which collection stores distinct items?",
+    "Qaysi to‘plam takrorlanmaydigan elementlarni saqlaydi?"
+  ],
+  "Как обычно называется ссылка на экземпляр?": [
+    "Usual instance reference?",
+    "Obyektga odatiy havola?"
+  ],
+  "Что напечатает print(sum([2, 3]) * 2)?": [
+    "Output of print(sum([2, 3]) * 2)?",
+    "print(sum([2, 3]) * 2) natijasi?"
+  ],
+  "Какой статус означает создание ресурса?": [
+    "Status for a created resource?",
+    "Resurs yaratilganini bildiruvchi status?"
+  ],
+  "Какой метод обычно читает список?": [
+    "Method for reading a list?",
+    "Ro‘yxat olish metodi?"
+  ],
+  "Как отсортировать строки?": [
+    "Sort rows with…",
+    "Qatorlarni qanday saralaysiz?"
+  ],
+  "Где проверяют право читать запись?": [
+    "Where is read access verified?",
+    "O‘qish huquqi qayerda tekshiriladi?"
+  ],
+  "Что отменяет транзакцию?": [
+    "Undo a transaction with…",
+    "Tranzaksiyani nima bekor qiladi?"
+  ],
+  "Which word means «книга»?": [
+    "Which item has pages to read?",
+    "Which word means «kitob»?"
+  ],
+  "Выбери правильный вопрос.": [
+    "Choose the correct question.",
+    "To‘g‘ri savolni tanlang."
+  ],
+  "Как обозначить ссылку?": [
+    "HTML link tag?",
+    "HTML havola tegi?"
+  ],
+  "Селектор класса button?": [
+    "Selector for class button?",
+    "button klassi selektori?"
+  ],
+  "Какой метод преобразует каждый элемент массива?": [
+    "Transform each array item.",
+    "Massivning har elementini o‘zgartiring."
+  ],
+  "Как выбрать элемент по селектору?": [
+    "Find an element by selector.",
+    "Selektor orqali elementni toping."
+  ],
+  "Какой хук хранит состояние?": [
+    "Which hook stores state?",
+    "Holatni qaysi huk saqlaydi?"
+  ],
+  "Что сопоставляет домен с адресом?": [
+    "What maps domains to addresses?",
+    "Domenni manzilga nima bog‘laydi?"
+  ],
+  "Какая буква означает право записи?": [
+    "Write permission symbol?",
+    "Yozish ruxsati belgisi?"
+  ],
+  "Что означает 404?": [
+    "Meaning of 404?",
+    "404 ma’nosi?"
+  ],
+  "Как усилить парольный вход?": [
+    "Strengthen password sign-in.",
+    "Parol orqali kirishni kuchaytiring."
+  ],
+  "Какой доступ нужен сотруднику?": [
+    "What access should staff have?",
+    "Xodimga qanday huquqlar kerak?"
+  ],
+  "Can I borrow your pen? — Можно взять ручку?": [
+    "Can I borrow your pen? — May I use it for a moment?",
+    "Can I borrow your pen? — Ruchkangizni olsam bo‘ladimi?"
+  ],
+  "Клик → обновить число → показать": [
+    "Click → update → display",
+    "Bosish → yangilash → chiqarish"
+  ],
+  "Резервная копия помогает восстановить сервис.": [
+    "Restore files from a separate backup after a disk failure.",
+    "Disk buzilganda alohida zaxira nusxa orqali fayllarni tiklang."
+  ],
+  "Имя → DNS → адрес → соединение": [
+    "Name → DNS → IP address → connection",
+    "Nom → DNS → IP manzil → ulanish"
+  ],
+  "r — чтение, w — запись, x — выполнение": [
+    "r: read, w: write, x: execute",
+    "r: o‘qish, w: yozish, x: bajarish"
+  ],
+  "Браузер предупреждает о недоверенном сертификате.": [
+    "Warning: untrusted certificate.",
+    "Ogohlantirish: ishonchsiz sertifikat."
+  ],
+  "Пользователь вошёл, но не может менять роли.": [
+    "Signed in, but unable to edit roles.",
+    "Kirish mumkin, lekin rollar o‘zgarmaydi."
+  ],
+  "Обновление сопровождается подписью издателя.": [
+    "Check the publisher signature on the update.",
+    "Noshirning raqamli imzosini tekshiring."
+  ],
+  "Для приложения доступно обновление безопасности.": [
+    "A security update is available.",
+    "Xavfsizlik uchun yangi yangilanish mavjud."
+  ],
+  "10:01 ошибка → 10:03 повтор → 10:04 успех": [
+    "10:01 failure → 10:03 retry → 10:04 success",
+    "10:01 xato → 10:03 takror → 10:04 muvaffaqiyat"
+  ],
+  "Учебный архив и изолированная площадка": [
+    "Practice archive and isolated workspace",
+    "Sinov arxivi va ajratilgan muhit"
+  ],
+  "Первая программа": [
+    "First program",
+    "Birinchi dastur"
+  ],
+  "Переменная связывает имя со значением. print выводит его на экран, каждый вызов начинает новую строку.": [
+    "Quotes make text. Assign a value with = and print it on a separate line.",
+    "Qo‘shtirnoq matnni bildiradi. Qiymatni = bilan saqlang va alohida qatorda chiqaring."
+  ],
+  "Что сохранит число, а не текст?": [
+    "Which assignment stores a number?",
+    "Qaysi ifoda sonni saqlaydi?"
+  ],
+  "Измени имя на Ada и выведи имя и возраст 18 на отдельных строках.": [
+    "Print Ada and the age 18 on separate lines.",
+    "Ada va 18 yoshini alohida qatorlarda chiqaring."
+  ],
+  "Числа и строки": [
+    "Numbers and strings",
+    "Sonlar va satrlar"
+  ],
+  "Оператор + складывает числа, но соединяет строки. int превращает цифровую строку в целое число.": [
+    "Adding strings joins them. Convert a numeric string with int before doing arithmetic.",
+    "Satrlar qo‘shilsa birlashadi. Hisoblashdan avval int bilan songa aylantiring."
+  ],
+  "Что вернёт \"2\" + \"5\"?": [
+    "What does \"2\" + \"5\" return?",
+    "\"2\" + \"5\" nimani qaytaradi?"
+  ],
+  "Преобразуй цену в число и прибавь 5. Выведи 25.": [
+    "Convert the price to a number, add 5 and print 25.",
+    "Narxni songa aylantiring, 5 qo‘shib 25 ni chiqaring."
+  ],
+  "Условия": [
+    "Conditions",
+    "Shartlar"
+  ],
+  "Ветка if выбирается при истинном условии. Знак >= включает границу, а отступ определяет тело ветки.": [
+    "An if block runs when its condition is true. Check whether equality belongs at the boundary.",
+    "if bloki shart rost bo‘lganda ishlaydi. Chegarada tenglik kerakligini tekshiring."
+  ],
+  "Какой возраст пройдёт проверку age >= 18?": [
+    "Which age passes age >= 18?",
+    "Qaysi yosh age >= 18 shartiga mos?"
+  ],
+  "Исправь границу, чтобы для возраста 18 появилось Adult.": [
+    "Fix the boundary so age 18 prints Adult.",
+    "18 yoshda Adult chiqishi uchun chegarani tuzating."
+  ],
+  "Циклы for": [
+    "For loops",
+    "For sikli"
+  ],
+  "for повторяет блок. i получает очередное значение. range(5) даёт пять чисел от 0 до 4. print показывает результат каждого шага.": [
+    "A range stops before its upper bound. A colon introduces the indented loop body.",
+    "range yuqori chegaraga yetmasdan to‘xtaydi. Sikl tanasi ikki nuqtadan so‘ng chekinish bilan yoziladi."
+  ],
+  "Какое последнее значение в range(10)?": [
+    "Last value in range(10)?",
+    "range(10) ning oxirgi soni?"
+  ],
+  "Исправь синтаксис и выведи числа от 0 до 9 по одному в строке.": [
+    "Fix the syntax. Print 0 through 9, one per line.",
+    "Sintaksisni tuzating. 0 dan 9 gacha sonlarni alohida qatorlarda chiqaring."
+  ],
+  "Функции": [
+    "Functions",
+    "Funksiyalar"
+  ],
+  "def задаёт функцию с параметрами. return возвращает значение вызывающему коду, а print только показывает его.": [
+    "A function receives arguments. Returning a value lets the caller reuse it in a calculation.",
+    "Funksiya argumentlarni oladi. Qaytarilgan natijani boshqa hisobda ishlatish mumkin."
+  ],
+  "Как вернуть результат из функции?": [
+    "How do you send a result back to the caller?",
+    "Natijani qanday qaytarasiz?"
+  ],
+  "Напиши square(n), возвращающую квадрат числа. Не печатай внутри функции.": [
+    "Write square(n) to return n squared without printing.",
+    "square(n) sonning kvadratini chop etmay qaytarsin."
+  ],
+  "Списки": [
+    "Lists",
+    "Ro‘yxatlar"
+  ],
+  "Элементы списка пронумерованы с нуля. Цикл for проходит по самим значениям, а не индексам.": [
+    "List indices start at zero. A loop can check each item with the remainder operator %.",
+    "Ro‘yxat indeksi noldan boshlanadi. Siklda har bir qiymatni % operatori bilan tekshiring."
+  ],
+  "Как получить первый элемент списка a?": [
+    "First item of list a?",
+    "a ro‘yxatining birinchi elementi?"
+  ],
+  "Выведи только чётные элементы. Остаток от деления на 2 должен быть 0.": [
+    "Print only even numbers, with remainder zero when divided by two.",
+    "Faqat ikkiga qoldiqsiz bo‘linadigan juft sonlarni chiqaring."
+  ],
+  "Словари": [
+    "Dictionaries",
+    "Lug‘atlar"
+  ],
+  "Словарь хранит значения по ключам. Метод get принимает запасное значение, если ключ отсутствует.": [
+    "Keys identify values. A default prevents an error when a key is missing.",
+    "Qiymatlar kalit orqali topiladi. Standart qiymat mavjud bo‘lmagan kalitda xatoning oldini oladi."
+  ],
+  "Как получить 0 для неизвестного имени?": [
+    "Which expression gives 0 for an unknown name?",
+    "Noma’lum ism uchun qaysi ifoda 0 beradi?"
+  ],
+  "Выведи балл Ada и 0 для Sam на двух строках.": [
+    "Print Ada’s score and 0 for Sam on two lines.",
+    "Ada balini va Sam uchun 0 ni ikki qatorda chiqaring."
+  ],
+  "Классы и объекты": [
+    "Objects and classes",
+    "Obyekt va sinflar"
+  ],
+  "Класс описывает поведение объектов. __init__ сохраняет данные в экземпляре через self. Методы читают их тем же способом.": [
+    "A class defines shared behavior. Each instance keeps its own attributes on self.",
+    "Sinf umumiy xatti-harakatni belgilaydi. Har bir obyekt atributlarini self orqali saqlaydi."
+  ],
+  "Какая запись создаёт атрибут объекта?": [
+    "Which statement sets an instance attribute?",
+    "Qaysi qator obyekt atributini o‘rnatadi?"
+  ],
+  "Исправь метод, чтобы он вывел My name is Alex.": [
+    "Fix the method to print My name is Alex.",
+    "Metodni tuzating: My name is Alex chiqsin."
+  ],
+  "Модули": [
+    "Modules",
+    "Modullar"
+  ],
+  "import подключает модуль. Вызов через точку показывает, где определена функция. В учебной среде нет установки сторонних пакетов.": [
+    "After importing a module, use its name and a dot to reach its functions.",
+    "Modulni import qilgach, funksiya uchun modul nomi va nuqta yoziladi."
+  ],
+  "Как обратиться к функции sqrt из math?": [
+    "Call sqrt from math.",
+    "math modulidagi sqrt qanday chaqiriladi?"
+  ],
+  "Найди квадратный корень 81 через math и выведи его целую часть.": [
+    "Use math to print the integer part of the square root of 81.",
+    "math yordamida 81 ning kvadrat ildizi butun qismini chiqaring."
+  ],
+  "Git и история": [
+    "Git history",
+    "Git tarixi"
+  ],
+  "git add выбирает изменения, commit записывает их локально, push публикует историю. Перед фиксацией проверь diff.": [
+    "Stage selected changes, then record a local snapshot before sharing it.",
+    "O‘zgarishlarni tanlang va ulashishdan avval mahalliy nusxani tarixga yozing."
+  ],
+  "Какая команда создаёт локальную запись изменений?": [
+    "Which command records a local snapshot?",
+    "Qaysi buyruq mahalliy o‘zgarishni tarixga saqlaydi?"
+  ],
+  "Заполни пропуск: git status → git add → ___": [
+    "Fill the gap: git status → git add → ___",
+    "Bo‘sh joyni to‘ldiring: git status → git add → ___"
+  ],
+  "HTTP и REST": [
+    "HTTP and REST",
+    "HTTP va REST"
+  ],
+  "Ресурс имеет адрес. GET читает его, POST создаёт дочернюю запись. Для успешного создания обычно возвращают 201.": [
+    "The method specifies the action. The path identifies a resource and the status describes the outcome.",
+    "Metod amalni, yo‘l resursni, status esa natijani ko‘rsatadi."
+  ],
+  "Как прочитать заметку 8?": [
+    "Read note 8.",
+    "8-raqamli qaydni o‘qing."
+  ],
+  "Заполни пропуск: POST /notes → ___ Created": [
+    "Fill the gap: POST /notes → ___ Created",
+    "Bo‘sh joyni to‘ldiring: POST /notes → ___ Created"
+  ],
+  "Декоратор связывает метод и путь с функцией. Аннотация int указывает, что параметр пути должен быть целым.": [
+    "FastAPI validates a path parameter using its type annotation before calling the handler.",
+    "FastAPI parametrni funksiya chaqirilishidan oldin ko‘rsatilgan turga mosligini tekshiradi."
+  ],
+  "Какое значение подходит для id: int?": [
+    "Which value fits id: int?",
+    "Qaysi qiymat id: int turiga mos?"
+  ],
+  "Заполни пропуск: @app.get(\"/notes/{id}\")\ndef note(id: ___):\n    return {\"id\": id}": [
+    "Fill the gap: @app.get(\"/notes/{id}\")\ndef note(id: ___):\n    return {\"id\": id}",
+    "Bo‘sh joyni to‘ldiring: @app.get(\"/notes/{id}\")\ndef note(id: ___):\n    return {\"id\": id}"
+  ],
+  "Базы данных и SQL": [
+    "SQL databases",
+    "SQL ma’lumotlar bazalari"
+  ],
+  "SELECT выбирает столбцы, WHERE ограничивает строки. Для сортировки нужен ORDER BY.": [
+    "Select columns and restrict rows using a condition. Sorting only changes their order.",
+    "Ustunlarni tanlang va shart bilan qatorlarni cheklang. Saralash faqat tartibni o‘zgartiradi."
+  ],
+  "Что фильтрует строки по условию?": [
+    "Which clause filters rows?",
+    "Qaysi operator qatorlarni filtrlaydi?"
+  ],
+  "Заполни пропуск: SELECT title FROM notes ___ done = true": [
+    "Fill the gap: SELECT title FROM notes ___ done = true",
+    "Bo‘sh joyni to‘ldiring: SELECT title FROM notes ___ done = true"
+  ],
+  "Сессия объединяет изменения в транзакцию. flush отправляет изменения в БД без окончательного подтверждения.": [
+    "A session groups changes. Flushing sends SQL while committing makes the transaction permanent.",
+    "Sessiya o‘zgarishlarni birlashtiradi. Flush SQL yuboradi, commit tranzaksiyani tasdiqlaydi."
+  ],
+  "Что подтверждает транзакцию?": [
+    "Which action finalizes the transaction?",
+    "Tranzaksiyani nima tasdiqlaydi?"
+  ],
+  "Заполни пропуск: session.add(note)\nawait session.___()": [
+    "Fill the gap: session.add(note)\nawait session.___()",
+    "Bo‘sh joyni to‘ldiring: session.add(note)\nawait session.___()"
+  ],
+  "Аутентификация": [
+    "Authentication",
+    "Autentifikatsiya"
+  ],
+  "Проверка личности и проверка прав — разные этапы. Для чтения личных заметок сервер использует владельца из проверенной сессии.": [
+    "A server must identify the signed-in user and check ownership before returning a note.",
+    "Server qaydni berishdan oldin foydalanuvchi kimligini va qayd unga tegishliligini tekshiradi."
+  ],
+  "Где брать идентификатор владельца?": [
+    "Where should the owner ID come from?",
+    "Ega identifikatorini qayerdan olish kerak?"
+  ],
+  "Заполни пропуск: Note.user_id == ___": [
+    "Fill the gap: Note.user_id == ___",
+    "Bo‘sh joyni to‘ldiring: Note.user_id == ___"
+  ],
+  "Тестирование": [
+    "Testing",
+    "Testlash"
+  ],
+  "Проверка границ помогает заметить ошибку в сравнении. Проверь значение ниже порога, на пороге и выше.": [
+    "To test a boundary, try the value itself and its closest neighbors on both sides.",
+    "Chegarani tekshirish uchun uning o‘zini va ikkala yonidagi qiymatlarni sinang."
+  ],
+  "Какой набор проверяет границу 18?": [
+    "Which set tests the boundary 18?",
+    "Qaysi to‘plam 18 chegarasini tekshiradi?"
+  ],
+  "Исправь allowed для минимального возраста 18. Функция возвращает True или False.": [
+    "Fix allowed for minimum age 18. Return True or False.",
+    "allowed funksiyasida minimal yoshni 18 qilib tuzating. True yoki False qaytaring."
+  ],
+  "Деплой": [
+    "Deployment",
+    "Joylashtirish"
+  ],
+  "Процесс читает порт из окружения. Проверка готовности показывает доступность зависимостей, проверка жизни — работу процесса.": [
+    "Readiness signals if a service can accept traffic. A required dependency being down means it cannot.",
+    "Tayyorlik tekshiruvi xizmat trafikni qabul qila olishini bildiradi. Zarur bog‘liqlik ishlamasa, xizmat tayyor emas."
+  ],
+  "Как поступить при недоступности обязательной БД?": [
+    "Required database offline. What should readiness return?",
+    "Zarur baza ishlamayapti. Tayyorlik tekshiruvi nima qaytarishi kerak?"
+  ],
+  "Заполни пропуск: GET /health/ready → ___": [
+    "Fill the gap: GET /health/ready → ___",
+    "Bo‘sh joyni to‘ldiring: GET /health/ready → ___"
+  ],
+  "Проект · Сервис заметок": [
+    "Project · Notes",
+    "Loyiha · Qaydlar"
+  ],
+  "Отделяй логику фильтрации от HTTP. Чистую функцию можно проверить без сервера и реальной базы.": [
+    "Filter unfinished records first, then collect their titles in the original order.",
+    "Avval tugallanmagan yozuvlarni ajrating, so‘ng sarlavhalarni asl tartibda yig‘ing."
+  ],
+  "Что должна вернуть функция для пустого списка?": [
+    "Expected result for an empty list?",
+    "Bo‘sh ro‘yxatda qanday natija kutiladi?"
+  ],
+  "Создай функцию pending(notes), возвращающую список заголовков незавершённых заметок в исходном порядке.": [
+    "Write pending(notes) to return unfinished note titles in order.",
+    "pending(notes) tugallanmagan qaydlar sarlavhalarini tartib bilan qaytarsin."
+  ],
+  "Разметка HTML": [
+    "HTML structure",
+    "HTML tuzilishi"
+  ],
+  "Элементы задают смысл. Главный заголовок страницы помещают в h1. Текст между тегами виден читателю.": [
+    "Use semantic tags to communicate hierarchy. The main heading identifies the page topic.",
+    "Semantik teglar tuzilishni ko‘rsatadi. Bosh sarlavha sahifa mavzusini bildiradi."
+  ],
+  "Какой тег обозначает главный заголовок?": [
+    "Which tag marks a main heading?",
+    "Bosh sarlavha qaysi teg bilan yoziladi?"
+  ],
+  "Добавь заголовок h1 с текстом QadamAI.": [
+    "Add an h1 containing QadamAI.",
+    "QadamAI matnli h1 qo‘shing."
+  ],
+  "Стили CSS": [
+    "CSS styles",
+    "CSS uslublari"
+  ],
+  "Селектор выбирает элементы. В фигурных скобках свойство и значение разделяются двоеточием.": [
+    "A CSS selector chooses elements. A property and value describe how they look.",
+    "CSS selektori elementni tanlaydi. Xossa va qiymat ko‘rinishini belgilaydi."
+  ],
+  "Какое свойство меняет цвет букв?": [
+    "Which property changes text color?",
+    "Matn rangini qaysi xossa o‘zgartiradi?"
+  ],
+  "Сделай цвет заголовка зелёным через color: green.": [
+    "Set heading text to color: green.",
+    "Sarlavhaga color: green bering."
+  ],
+  "Адаптивная сетка": [
+    "Responsive layouts",
+    "Moslashuvchan maket"
+  ],
+  "Flexbox размещает элементы вдоль оси. Перенос позволяет карточкам перейти на следующую строку при нехватке места.": [
+    "Flex items can wrap to fit narrow screens rather than overflowing the row.",
+    "Tor ekranda flex elementlarni keyingi qatorga o‘tkazish mumkin."
+  ],
+  "Как разрешить перенос?": [
+    "Enable wrapping.",
+    "Qatorga o‘tishni yoqing."
+  ],
+  "Добавь flex-wrap: wrap в правило для main.": [
+    "Add flex-wrap: wrap to main.",
+    "main qoidasiga flex-wrap: wrap qo‘shing."
+  ],
+  "Основы JavaScript": [
+    "JavaScript arrays",
+    "JavaScript massivlari"
+  ],
+  "const сохраняет ссылку, let допускает новое присваивание. map создаёт массив из результатов функции.": [
+    "map applies a function to each item to build a new array.",
+    "map har bir elementga funksiyani qo‘llab yangi massiv yaratadi."
+  ],
+  "Получится какой массив?": [
+    "What array does the example produce?",
+    "Misol qanday massiv yaratadi?"
+  ],
+  "Удвой оба значения, используя x * 2.": [
+    "Double both values with x * 2.",
+    "Ikkala qiymatni x * 2 bilan ikki barobar oshiring."
+  ],
+  "События DOM": [
+    "DOM events",
+    "DOM hodisalari"
+  ],
+  "querySelector находит элемент. addEventListener регистрирует функцию, которая выполнится при событии.": [
+    "Event listeners run a callback when the named interaction happens.",
+    "Hodisa yuz berganda tinglovchi tegishli funksiyani chaqiradi."
+  ],
+  "Какое событие соответствует нажатию?": [
+    "Which event represents a click?",
+    "Bosish qaysi hodisa?"
+  ],
+  "Исправь событие на click и нажми кнопку в превью.": [
+    "Fix the event to click and try the preview.",
+    "Hodisani click ga tuzating va natijani sinang."
+  ],
+  "Асинхронность": [
+    "Async JavaScript",
+    "Asinxron JavaScript"
+  ],
+  "async-функция возвращает Promise. await приостанавливает выполнение функции до получения результата. Ошибки обрабатывают в catch.": [
+    "An async function represents a future result. Use await to obtain the resolved value.",
+    "Asinxron funksiya kelajak natijasini ifodalaydi. Qiymatni await bilan oling."
+  ],
+  "Что возвращает async-функция?": [
+    "What does an async function return?",
+    "async funksiya nima qaytaradi?"
+  ],
+  "Дождись результата через await Promise.resolve и проверь число в превью.": [
+    "Use await Promise.resolve and check the number in the preview.",
+    "await Promise.resolve yordamida natijani kuting va sonni tekshiring."
+  ],
+  "React и JSX": [
+    "React and JSX",
+    "React va JSX"
+  ],
+  "JSX описывает интерфейс. Фигурные скобки вставляют выражение, а с большой буквы пишут имя компонента.": [
+    "JSX uses braces to display the result of a JavaScript expression.",
+    "JSX da JavaScript ifodasi qiymati jingalak qavs ichida ko‘rsatiladi."
+  ],
+  "Как вставить значение переменной name?": [
+    "How do you embed the variable name?",
+    "name o‘zgaruvchisini qanday joylaysiz?"
+  ],
+  "Заполни пропуск: const title = <h1>{___}</h1>": [
+    "Fill the gap: const title = <h1>{___}</h1>",
+    "Bo‘sh joyni to‘ldiring: const title = <h1>{___}</h1>"
+  ],
+  "Компоненты": [
+    "Components and props",
+    "Komponentlar va props"
+  ],
+  "Props передают данные от родителя. Компонент читает их без прямого изменения.": [
+    "Props pass data from a parent to a child component, like arguments to a function.",
+    "Props orqali ota komponentdan bolaga funksiya argumentlari kabi ma’lumot beriladi."
+  ],
+  "Чем передать строку в Tag?": [
+    "Pass a string to Tag.",
+    "Tag ga satr uzating."
+  ],
+  "Заполни пропуск: function Tag({___}) { return <b>{label}</b> }": [
+    "Fill the gap: function Tag({___}) { return <b>{label}</b> }",
+    "Bo‘sh joyni to‘ldiring: function Tag({___}) { return <b>{label}</b> }"
+  ],
+  "Состояние и хуки": [
+    "State and hooks",
+    "Holat va huklar"
+  ],
+  "useState хранит состояние между рендерами. Обновление на основе предыдущего значения удобно описать функцией.": [
+    "State survives renders. Call its setter to schedule a UI update.",
+    "Holat qayta chizishda saqlanadi. Yangilash uchun setter funksiyasini chaqiring."
+  ],
+  "Что запускает обновление интерфейса?": [
+    "What triggers a UI update?",
+    "Interfeysni nima yangilaydi?"
+  ],
+  "Как называется хук состояния?": [
+    "Name the React state hook.",
+    "React holat hukining nomini yozing."
+  ],
+  "Работа с API": [
+    "API integration",
+    "API bilan ishlash"
+  ],
+  "fetch может завершиться ответом HTTP 404. Перед чтением данных проверь response.ok и покажи понятное сообщение при ошибке.": [
+    "Check HTTP success before parsing the body. Fetch can resolve even for a missing page.",
+    "Javobni o‘qishdan oldin HTTP holatini tekshiring. Sahifa topilmasa ham fetch javob olishi mumkin."
+  ],
+  "Что проверить перед разбором ответа?": [
+    "What should you check before parsing?",
+    "Javobni o‘qishdan avval nimani tekshirasiz?"
+  ],
+  "Заполни пропуск: if (!___) throw Error(\"Нет данных\")": [
+    "Fill the gap: if (!___) throw Error(\"No data\")",
+    "Bo‘sh joyni to‘ldiring: if (!___) throw Error(\"No data\")"
+  ],
+  "Проект · Счётчик": [
+    "Project · Counter",
+    "Loyiha · Hisoblagich"
+  ],
+  "Собери элемент управления, обработчик события и вывод. Дай кнопке понятное название и проверь несколько нажатий.": [
+    "Keep state between events. Each click changes the count and renders the new value.",
+    "Hodisalar orasida holatni saqlang. Har bosishda sonni oshirib natijani chiqaring."
+  ],
+  "Где хранить текущее число между вызовами обработчика?": [
+    "Where should the number live between clicks?",
+    "Bosishlar orasida son qayerda saqlanadi?"
+  ],
+  "Добавь обработчик click, увеличивающий n через n++ и записывающий результат в textContent.": [
+    "Add a click handler that increments n with n++ and updates textContent.",
+    "click da n++ yordamida sonni oshiring va textContent ni yangilang."
+  ],
+  "About me · Знакомство": [
+    "About me",
+    "Tanishuv"
+  ],
+  "Используй I am для рассказа о себе. С he или she нужна форма is, а с they — are.": [
+    "Choose the form of be that agrees with the subject. Put the subject before the verb in statements.",
+    "Ega bilan mos be shaklini tanlang. Darak gapda ega fe’ldan oldin keladi."
+  ],
+  "Собери фразу «Я из Ташкента»": [
+    "Say where you are from: Tashkent.",
+    "Toshkentdan ekaningizni ayting."
+  ],
+  "Everyday words · Слова": [
+    "Everyday words",
+    "Kundalik so‘zlar"
+  ],
+  "Слово borrow означает взять на время. Lend означает дать на время. Представь направление движения вещи.": [
+    "Borrow means taking something temporarily. Lend means giving it temporarily.",
+    "Borrow vaqtincha olishni, lend vaqtincha berishni anglatadi."
+  ],
+  "Как сказать «одолжить мне»? Can you ___ me a pen?": [
+    "Can you ___ me a pen?",
+    "Can you ___ me a pen?"
+  ],
+  "Подбери переводы по порядку: book · pen · desk": [
+    "Match each object to its use.",
+    "Buyumlarni tarjimalari bilan moslang."
+  ],
+  "Для привычки используй настоящее простое время. К глаголу после he, she, it в утверждении добавляется -s или -es.": [
+    "For routines use the simple present. Add s or es after he, she or it.",
+    "Odatlar uchun Present Simple ishlating. He, she, it dan keyin fe’lga s yoki es qo‘shing."
+  ],
+  "Reading · Расписание": [
+    "Reading · Timetables",
+    "O‘qish · Jadval"
+  ],
+  "Сначала найди главное событие и время. Слово before обозначает «до», after — «после».": [
+    "Find the departure time, then add the duration to get the arrival time.",
+    "Jo‘nash vaqtini topib, yetib borish vaqtini hisoblash uchun yo‘l vaqtini qo‘shing."
+  ],
+  "Listening · Время": [
+    "Listening · Time",
+    "Tinglash · Vaqt"
+  ],
+  "В английском quarter — четверть часа. Past указывает на минуты после часа, to — до следующего.": [
+    "A quarter means fifteen minutes. Past counts after the hour, to counts before the next one.",
+    "Quarter o‘n besh daqiqa. Past soatdan keyin, to keyingi soatgacha qolgan vaqtni bildiradi."
+  ],
+  "A quarter to six — это…": [
+    "A quarter to six = ?",
+    "A quarter to six = ?"
+  ],
+  "Запиши цифрами ten past six (ч:мм).": [
+    "Listen and write H:MM.",
+    "Tinglang va H:MM shaklida yozing."
+  ],
+  "Speaking · В кафе": [
+    "Speaking · Café",
+    "Suhbat · Kafe"
+  ],
+  "Для вежливой просьбы используй Could I have…? Произнеси фразу вслух, выделяя название напитка.": [
+    "Read the example aloud. Begin with a polite modal and finish the request with please.",
+    "Misolni ovoz chiqarib o‘qing. Iltimosni modal fe’l bilan boshlab please bilan tugating."
+  ],
+  "Какая просьба звучит вежливо?": [
+    "Which request is polite?",
+    "Qaysi so‘rov muloyim?"
+  ],
+  "Собери вежливую просьбу": [
+    "Build a polite request.",
+    "Muloyim iltimos tuzing."
+  ],
+  "Writing · Письмо": [
+    "Writing · Email",
+    "Yozish · Xat"
+  ],
+  "Начни с обращения, назови цель и добавь конкретную просьбу. Заверши письмо благодарностью.": [
+    "Greet the recipient, make one clear request and thank them.",
+    "Salomlashing, aniq iltimos qiling va minnatdorlik bildiring."
+  ],
+  "Как вежливо начать письмо знакомому?": [
+    "How do you start a friendly email?",
+    "Do‘stona xatni qanday boshlaysiz?"
+  ],
+  "Напиши письмо из 10+ слов. Обратись через Dear, задай вопрос с could и поблагодари через thank.": [
+    "Write at least 10 words. Start with Dear, ask with could and include thank.",
+    "Kamida 10 so‘z yozing. Dear bilan boshlang, could bilan so‘rang va thank ishlating."
+  ],
+  "Conversation · Планы": [
+    "Making plans",
+    "Rejalar"
+  ],
+  "Если уже есть договорённость, используй Present Continuous с указанием времени.": [
+    "Use the present continuous for a future arrangement with a fixed time.",
+    "Aniq kelishilgan kelajak rejasi uchun Present Continuous ishlating."
+  ],
+  "Отметь две формы Present Continuous": [
+    "Select two present continuous forms.",
+    "Present Continuous shaklidagi ikki javobni tanlang."
+  ],
+  "Связывай утверждения по смыслу. However вводит контраст, therefore — вывод, moreover — дополнение.": [
+    "Therefore introduces a result. However introduces a contrast.",
+    "Therefore natijani, however qarama-qarshilikni bildiradi."
+  ],
+  "Вставь связку контраста: The cost fell. ___, demand did not change.": [
+    "Add a contrast: The cost fell. ___, demand did not change.",
+    "Qarama-qarshilikni kiriting: The cost fell. ___, demand did not change."
+  ],
+  "Проект · IELTS": [
+    "Project · IELTS",
+    "Loyiha · IELTS"
+  ],
+  "Сформулируй позицию, объясни причину и подкрепи её примером. Это практика структуры, а не официальный балл IELTS.": [
+    "Support an opinion with a reason and an example that illustrates it.",
+    "Fikringizni sabab va unga mos misol bilan asoslang."
+  ],
+  "Что делает аргумент конкретнее?": [
+    "What makes an argument more specific?",
+    "Dalilni nima aniqroq qiladi?"
+  ],
+  "Мини-эссе о пользе парков. Минимум 25 слов. Используй I believe, because и for example.": [
+    "Write 25+ words on the benefits of parks. Include I believe, because and for example.",
+    "Bog‘lar foydasi haqida kamida 25 so‘z yozing. I believe, because va for example ishlating."
+  ],
+  "Защита информации": [
+    "Information security",
+    "Axborot xavfsizligi"
+  ],
+  "Конфиденциальность ограничивает чтение, целостность защищает от нежелательных изменений, доступность обеспечивает работу системы.": [
+    "Confidentiality limits access, integrity protects accuracy and availability keeps a service usable.",
+    "Maxfiylik kirishni cheklaydi, yaxlitlik aniqlikni, mavjudlik xizmat ishlashini ta’minlaydi."
+  ],
+  "Что поддерживает доступность после сбоя диска?": [
+    "What restores availability after disk failure?",
+    "Disk buzilganda mavjudlikni nima tiklaydi?"
+  ],
+  "Заполни пропуск: Резервная ___ помогает восстановить сервис.": [
+    "A tested ___ helps restore a service.",
+    "Zaxira ___ xizmatni tiklashga yordam beradi."
+  ],
+  "Сети и DNS": [
+    "Networks and DNS",
+    "Tarmoqlar va DNS"
+  ],
+  "DNS сопоставляет имена с записями. Для IPv4 используется запись A, для IPv6 — AAAA. TCP обеспечивает упорядоченную доставку.": [
+    "DNS maps names to records. A records provide IPv4 addresses, AAAA records provide IPv6.",
+    "DNS nomlarni yozuvlarga bog‘laydi. A yozuvi IPv4, AAAA yozuvi IPv6 manzilini beradi."
+  ],
+  "Какая запись содержит IPv4-адрес?": [
+    "Which record holds an IPv4 address?",
+    "IPv4 manzilini qaysi yozuv saqlaydi?"
+  ],
+  "Заполни пропуск: Имя → DNS → ___ → соединение": [
+    "Name → DNS → IP ___ → connection",
+    "Nom → DNS → IP ___ → ulanish"
+  ],
+  "Linux и права": [
+    "Linux permissions",
+    "Linux ruxsatlari"
+  ],
+  "Права чтения, записи и исполнения задают отдельно для владельца, группы и остальных. Доступ дают по необходимости.": [
+    "Grant only the permissions needed to do a task. Viewing a file does not require modifying it.",
+    "Faqat vazifa uchun zarur ruxsatlarni bering. Faylni ko‘rish uni o‘zgartirishni talab qilmaydi."
+  ],
+  "Какое право требуется читателю документа?": [
+    "Which permission is needed to read a file?",
+    "Faylni o‘qish uchun qaysi ruxsat kerak?"
+  ],
+  "Заполни пропуск: r — ___, w — запись, x — выполнение": [
+    "r = ___, w = write, x = execute",
+    "r = ___, w = yozish, x = bajarish"
+  ],
+  "Безопасность веба": [
+    "Web security",
+    "Veb xavfsizligi"
+  ],
+  "HTTPS защищает передачу между клиентом и сервером. При предупреждении о сертификате не вводи личные данные.": [
+    "A browser checks the site certificate. Stop if the browser cannot verify the connection.",
+    "Brauzer sayt sertifikatini tekshiradi. Ulanish tasdiqlanmasa, to‘xtang."
+  ],
+  "Что делать при таком предупреждении?": [
+    "How should you respond to the warning?",
+    "Ogohlantirishda nima qilish kerak?"
+  ],
+  "Заполни пропуск: Браузер предупреждает о недоверенном ___.": [
+    "Browser warning: untrusted ___.",
+    "Brauzer ogohlantirishi: ishonchsiz ___."
+  ],
+  "Вход и доступ": [
+    "Identity and access",
+    "Shaxs va kirish"
+  ],
+  "Аутентификация подтверждает личность. Авторизация определяет доступные действия. Второй независимый фактор усиливает защиту.": [
+    "Authentication confirms who you are. Authorization determines which actions you may perform.",
+    "Autentifikatsiya shaxsni, avtorizatsiya ruxsat etilgan amallarni aniqlaydi."
+  ],
+  "Что ограничило изменение ролей?": [
+    "What prevented the role change?",
+    "Rol o‘zgarishini nima chekladi?"
+  ],
+  "Заполни пропуск: Пользователь вошёл, но не может менять ___.": [
+    "Users can sign in but cannot change ___.",
+    "Kirish mumkin, ammo ___ o‘zgarmaydi."
+  ],
+  "Основы криптографии": [
+    "Verifying updates",
+    "Yangilanishni tekshirish"
+  ],
+  "Шифрование защищает содержимое. Контрольная сумма помогает сверить файл с эталоном из доверенного источника. Подпись позволяет проверить происхождение.": [
+    "A verified publisher signature helps confirm where an update came from.",
+    "Nashriyotning tasdiqlangan imzosi yangilanish manbasini tekshirishga yordam beradi."
+  ],
+  "Что подтверждает происхождение обновления?": [
+    "How do you check the origin of an update?",
+    "Yangilanish manbasi qanday tekshiriladi?"
+  ],
+  "Заполни пропуск: Обновление сопровождается ___ издателя.": [
+    "The update carries a publisher ___.",
+    "Yangilanishda noshirning raqamli ___ mavjud."
+  ],
+  "Безопасные настройки": [
+    "Safe configuration",
+    "Xavfsiz sozlamalar"
+  ],
+  "Устаревшие компоненты и лишние разрешения повышают риск. Обновления сначала проверяют на тестовом стенде, затем внедряют с планом возврата.": [
+    "Check backups and prepare a rollback plan before applying a security patch.",
+    "Xavfsizlik yangilanishidan avval zaxira nusxasini va qaytarish rejasini tekshiring."
+  ],
+  "Что подготовить перед обновлением?": [
+    "What do you prepare before updating?",
+    "Yangilashdan avval nima tayyorlanadi?"
+  ],
+  "Заполни пропуск: Для приложения доступно ___ безопасности.": [
+    "A security ___ is available.",
+    "Xavfsizlik uchun yangi ___ mavjud."
+  ],
+  "Мониторинг": [
+    "Monitoring",
+    "Monitoring"
+  ],
+  "Журналы фиксируют время, событие и результат. Секретные значения в журнал не попадают. Единая временная зона помогает сопоставить события.": [
+    "A log records an event and a timestamp. Separate what happened from possible explanations.",
+    "Jurnal hodisa va vaqtni saqlaydi. Faktni taxmindan ajrating."
+  ],
+  "Какой факт подтверждён записью?": [
+    "What does this record confirm?",
+    "Bu yozuv nimani tasdiqlaydi?"
+  ],
+  "Заполни пропуск: 10:01 UTC · backup · ___": [
+    "Fill the gap: 10:01 UTC · backup · ___",
+    "Bo‘sh joyni to‘ldiring: 10:01 UTC · backup · ___"
+  ],
+  "Разбор инцидентов": [
+    "Incident review",
+    "Hodisani tahlil qilish"
+  ],
+  "Разделяй наблюдения и предположения. Сохрани исходные записи, отметь время и сообщи ответственному по утверждённой процедуре.": [
+    "Build a timeline with one time zone. Subtract the first timestamp from the last.",
+    "Bitta vaqt mintaqasida jadval tuzing. Oxirgi vaqtdan birinchisini ayiring."
+  ],
+  "Как долго длился интервал от ошибки до успеха?": [
+    "How long between failure and success?",
+    "Xatodan muvaffaqiyatgacha qancha vaqt o‘tdi?"
+  ],
+  "Заполни пропуск: 10:01 ошибка → 10:03 повтор → ___ успех": [
+    "10:01 failure → 10:03 retry → ___ success",
+    "10:01 xato → 10:03 takror → ___ muvaffaqiyat"
+  ],
+  "Проект · Восстановление": [
+    "Project · Recovery",
+    "Loyiha · Tiklash"
+  ],
+  "На учебном стенде восстанови последовательность безопасной проверки копии. Не меняй исходный образ и рабочую систему.": [
+    "Verify a backup in an isolated environment. Confirm the restored data before trusting it.",
+    "Nusxani alohida muhitda tiklang. Tiklangan ma’lumotlarni ishlatishdan avval tekshiring."
+  ],
+  "Как проверить пригодность резервной копии?": [
+    "How do you verify a backup?",
+    "Zaxira nusxasi qanday tekshiriladi?"
+  ],
+  "Собери план восстановления": [
+    "Order the recovery plan.",
+    "Tiklash rejasini tartiblang."
+  ],
+  "От первой переменной до логики сервиса заметок.": [
+    "Build a notes service from the first variable to a tested API.",
+    "O‘zgaruvchidan boshlab sinovdan o‘tgan qaydlar API sini yarating."
+  ],
+  "python:Начинаю с нуля": [
+    "First programs",
+    "Birinchi dasturlar"
+  ],
+  "python:Пишу условия и циклы": [
+    "Control flow",
+    "Shart va sikllar"
+  ],
+  "python:Использую функции и классы": [
+    "Functions and data",
+    "Funksiya va ma’lumot"
+  ],
+  "python:Работаю с HTTP и SQL": [
+    "Web services and SQL",
+    "Veb xizmatlar va SQL"
+  ],
+  "python:Проектирую и тестирую API": [
+    "Testing and release",
+    "Sinov va joylashtirish"
+  ],
+  "Повседневные диалоги, словарная практика и аргументация.": [
+    "Practise everyday English and academic writing from A1 to B2.",
+    "A1 dan B2 gacha kundalik ingliz tili va akademik yozuv."
+  ],
+  "english:A1 · Могу представиться": [
+    "A1 · Introduction",
+    "A1 · Tanishuv"
+  ],
+  "english:A2 · Обсуждаю привычки": [
+    "A2 · Daily routines",
+    "A2 · Kundalik ishlar"
+  ],
+  "english:B1 · Пишу письма": [
+    "B1 · Communication",
+    "B1 · Muloqot"
+  ],
+  "english:B2 · Аргументирую мнение": [
+    "B2 · Arguments",
+    "B2 · Dalillar"
+  ],
+  "Сверстай страницу и оживи её с помощью JavaScript.": [
+    "Build interactive interfaces with HTML, CSS, JavaScript and React.",
+    "HTML, CSS, JavaScript va React bilan interaktiv interfeyslar yarating."
+  ],
+  "frontend:Начинаю с нуля": [
+    "HTML foundations",
+    "HTML asoslari"
+  ],
+  "frontend:Верстаю на HTML и CSS": [
+    "Layout and styles",
+    "Maket va uslublar"
+  ],
+  "frontend:Использую JavaScript и DOM": [
+    "JavaScript and DOM",
+    "JavaScript va DOM"
+  ],
+  "frontend:Пишу компоненты React": [
+    "React components",
+    "React komponentlari"
+  ],
+  "frontend:Проектирую интерфейсы": [
+    "API and projects",
+    "API va loyihalar"
+  ],
+  "Научись защищать данные и разбирать события на учебных примерах.": [
+    "Protect data, understand access and practise recovery.",
+    "Ma’lumotni himoya qiling, ruxsat va tiklashni o‘rganing."
+  ],
+  "security:Начинаю с нуля": [
+    "Security basics",
+    "Xavfsizlik asoslari"
+  ],
+  "security:Знаю основы Linux и сетей": [
+    "Networks and Linux",
+    "Tarmoqlar va Linux"
+  ],
+  "security:Понимаю DNS и доступ": [
+    "Web and access",
+    "Veb va ruxsatlar"
+  ],
+  "security:Читаю журналы событий": [
+    "Monitoring",
+    "Monitoring"
+  ],
+  "security:Планирую реагирование": [
+    "Incident response",
+    "Hodisalarga javob"
+  ],
+  "Переменные": [
+    "Variables",
+    "O‘zgaruvchilar"
+  ],
+  "Типы": [
+    "Types",
+    "Turlar"
+  ],
+  "Циклы": [
+    "Loops",
+    "Sikllar"
+  ],
+  "Структуры": [
+    "Structures",
+    "Tuzilmalar"
+  ],
+  "ООП": [
+    "OOP",
+    "OOP"
+  ],
+  "Код": [
+    "Code",
+    "Kod"
+  ],
+  "Доступ": [
+    "Access",
+    "Ruxsat"
+  ],
+  "Базы": [
+    "Databases",
+    "Bazalar"
+  ],
+  "Слова": [
+    "Vocabulary",
+    "Lug‘at"
+  ],
+  "Грамматика": [
+    "Grammar",
+    "Grammatika"
+  ],
+  "Чтение": [
+    "Reading",
+    "O‘qish"
+  ],
+  "Предложение": [
+    "Sentences",
+    "Gaplar"
+  ],
+  "Времена": [
+    "Tenses",
+    "Zamonlar"
+  ],
+  "Аргумент": [
+    "Argument",
+    "Dalil"
+  ],
+  "Сети": [
+    "Networks",
+    "Tarmoqlar"
+  ],
+  "Вход": [
+    "Login",
+    "Kirish"
+  ],
+  "Права": [
+    "Permissions",
+    "Huquqlar"
+  ],
+  "копия": [
+    "backup",
+    "nusxa"
+  ],
+  "адрес": [
+    "address",
+    "manzil"
+  ],
+  "чтение": [
+    "read",
+    "o‘qish"
+  ],
+  "сертификате": [
+    "certificate",
+    "sertifikat"
+  ],
+  "роли": [
+    "roles",
+    "rollar"
+  ],
+  "подписью": [
+    "signature",
+    "imzo"
+  ],
+  "обновление": [
+    "update",
+    "yangilanish"
+  ],
+  "borrow|взять взаймы": [
+    "borrow|take temporarily",
+    "borrow|qarzga olmoq"
+  ],
+  "lend|дать взаймы": [
+    "lend|give temporarily",
+    "lend|qarzga bermoq"
+  ],
+  "desk|письменный стол": [
+    "desk|writing table",
+    "desk|yozuv stoli"
+  ],
+  "arrive|прибывать": [
+    "arrive|reach a place",
+    "arrive|yetib kelmoq"
+  ],
+  "leave|уходить": [
+    "leave|go away",
+    "leave|ketmoq"
+  ],
+  "meet|встречать": [
+    "meet|come together",
+    "meet|uchrashmoq"
+  ],
+  "water|вода": [
+    "water|a clear liquid",
+    "water|suv"
+  ],
+  "sample|образец": [
+    "sample|a small portion",
+    "sample|namuna"
+  ],
+  "evidence|доказательство": [
+    "evidence|supporting facts",
+    "evidence|dalil"
+  ],
+  "health|здоровье": [
+    "health|physical well-being",
+    "health|salomatlik"
+  ],
+  "<h1>Сад</h1><style>h1 { color: gray; }</style>": [
+    "<h1>Garden</h1><style>h1 { color: gray; }</style>",
+    "<h1>Garden</h1><style>h1 { color: gray; }</style>"
+  ],
+  "<style>main{display:flex}b{width:70%}</style><main><b>Раз</b><b>Два</b></main>": [
+    "<style>main{display:flex}b{width:70%}</style><main><b>One</b><b>Two</b></main>",
+    "<style>main{display:flex}b{width:70%}</style><main><b>One</b><b>Two</b></main>"
+  ],
+  "<button>Нажми</button><script>const b=document.querySelector(\"button\"); b.addEventListener(\"load\",()=>b.textContent=\"Готово\")</script>": [
+    "<button>Click</button><script>const b=document.querySelector(\"button\"); b.addEventListener(\"load\",()=>b.textContent=\"Done\")</script>",
+    "<button>Click</button><script>const b=document.querySelector(\"button\"); b.addEventListener(\"load\",()=>b.textContent=\"Done\")</script>"
+  ],
+  "if (!response.ok) throw Error(\"Нет данных\")": [
+    "if (!response.ok) throw Error(\"No data\")",
+    "if (!response.ok) throw Error(\"No data\")"
+  ],
+  "<h1>Мой дневник</h1>": [
+    "<h1>My journal</h1>",
+    "<h1>Kundaligim</h1>"
+  ]
+}

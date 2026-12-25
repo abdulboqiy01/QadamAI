@@ -38,7 +38,12 @@ export default function App() {
     webApp()?.expand();
   }, []);
   if (!insideTelegram) {
-    return <CatalogPreview message={dict[guessLang()].openInTelegram} />;
+    return (
+      <CatalogPreview
+        lang={guessLang()}
+        message={dict[guessLang()].openInTelegram}
+      />
+    );
   }
   return <Authorized />;
 }

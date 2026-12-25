@@ -1,0 +1,719 @@
+.academy {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  --shadow: 0 5px 18px #23393206;
+  max-width: 1000px;
+  color: #263238;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  font-weight: 450;
+  padding-bottom: calc(
+    108px + env(safe-area-inset-bottom) +
+      var(--tg-content-safe-area-inset-bottom, 0px) +
+      var(--tg-safe-area-inset-bottom, 0px)
+  );
+}
+.academy :is(button, a, strong, b) {
+  font-weight: 650;
+}
+.academy :is(h1, h2, h3) {
+  font-weight: 720;
+  letter-spacing: -0.033em;
+  line-height: 1.24;
+}
+.academy h1 {
+  font-size: clamp(23px, 4vw, 31px);
+}
+.academy h2 {
+  font-size: 18px;
+}
+.academy :is(button, a, .choice) {
+  border-radius: 11px;
+  font-family: inherit;
+}
+.academy :is(.panel, .course, .banner, .medals > div) {
+  border-radius: 16px;
+}
+.academy :is(.cta, .soft) {
+  box-shadow: none;
+  min-height: 48px;
+  line-height: 1.25;
+}
+.academy .cta {
+  background: #13764c;
+}
+.academy .bare {
+  min-height: 42px;
+}
+.academy header {
+  margin-bottom: 18px;
+}
+.academy .logo {
+  font-size: 20px;
+  letter-spacing: -0.8px;
+}
+.academy .logo span {
+  background: #14764c;
+  border-radius: 10px;
+  box-shadow: none;
+  transform: none;
+}
+.academy .pill {
+  padding: 6px 9px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+.academy .face {
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+.academy .levelTag,
+.unitHeader b {
+  font-size: 13px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--mint);
+  color: #126c45;
+}
+.academy .meter {
+  height: 7px;
+  background: #e9ede9;
+}
+.academy .meter i {
+  background: var(--green);
+  transition: width 0.48s ease;
+}
+.hero,
+.academy .banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(125deg, #e9f9ef, #d3f3eb 65%, #d7f2ff);
+  border: 1px solid #cfeada;
+  border-radius: 20px;
+  color: var(--text);
+  padding: clamp(20px, 4vw, 38px);
+}
+.academy .banner:before,
+.academy .banner:after {
+  display: none;
+}
+.heroCopy,
+.academy .banner > div {
+  position: relative;
+  z-index: 2;
+  width: 62%;
+  display: grid;
+  gap: 15px;
+  justify-items: start;
+}
+.heroCopy small,
+.unitHeader small,
+.wayLabel small,
+.academy .eyebrow {
+  color: #16734e;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.095em;
+  font-weight: 700;
+}
+.heroCopy h1 {
+  font-size: clamp(25px, 4vw, 39px);
+}
+.heroCopy p {
+  max-width: 35ch;
+  color: #425950;
+}
+.summit {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 47%;
+  max-height: 100%;
+  z-index: 0;
+}
+.heroMeter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 310px);
+  font-size: 14px;
+}
+.heroMeter .meter {
+  flex: 1;
+  background: #fff;
+}
+.dailyGrid,
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.academy .daily {
+  gap: 10px;
+  align-items: stretch;
+  font-size: 15px;
+  justify-content: flex-start;
+}
+.daily .flex {
+  font-size: 13px;
+  color: #50645e;
+  justify-content: flex-start;
+}
+.daily .flex svg:first-child {
+  color: #178459;
+}
+.daily + .daily .flex svg:first-child {
+  color: #db775a;
+}
+.daily .flex svg:last-child {
+  margin-left: auto;
+}
+.daily .meter,
+.daily small {
+  margin-top: auto;
+}
+.daily small {
+  line-height: 1;
+  color: #976516;
+}
+.academy .cards {
+  gap: 14px;
+}
+.academy .course {
+  gap: 10px;
+  color: var(--text);
+}
+.academy .course h2 {
+  font-size: 19px;
+}
+.academy .course small {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.mark {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+  width: 45px;
+  height: 45px;
+  background: var(--wash);
+  color: var(--ink);
+  flex: none;
+}
+.academy .summary {
+  gap: 9px;
+  color: var(--text);
+}
+.summary svg {
+  color: #cc842b;
+}
+.academy .dock {
+  padding-top: 7px;
+  box-shadow: 0 -4px 28px #26323808;
+}
+.academy .dock button {
+  min-height: 54px;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  gap: 5px;
+  padding: 5px 0;
+  color: #657377;
+}
+.academy .dock button.on {
+  background: #e9f9ef;
+  color: #13764c;
+}
+.academy .dock button svg {
+  width: 21px;
+  height: 21px;
+  transform: none;
+}
+.switches,
+.tokens,
+.audioTask {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.academy .switches button,
+.tokens span {
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid #e2e8e4;
+  color: #456056;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.academy .switches [aria-pressed="true"] {
+  color: #13653e;
+  background: #e9f9ef;
+  border-color: #63c28a;
+}
+.academy .overview {
+  gap: 12px;
+}
+.journey {
+  display: grid;
+  gap: 24px;
+}
+.unitBox {
+  display: flex;
+  flex-direction: column;
+}
+.unitHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #eff7f2;
+  padding: 16px 20px;
+  border-radius: 14px;
+  margin-bottom: 7px;
+}
+.unitHeader b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: white;
+  white-space: nowrap;
+}
+.academy .waypoint {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 10px;
+  height: 96px;
+  color: var(--text);
+  background: none;
+  text-align: left;
+}
+.waypoint .disc {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: white;
+  color: #79878b;
+  border: 2px solid #dce4e1;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+.waypoint .connector {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  width: 110px;
+  height: 100%;
+  color: #d2ddda;
+  pointer-events: none;
+}
+.visited .connector {
+  color: #58cc80;
+}
+.visited .disc {
+  background: #def8e7;
+  color: #168450;
+  border-color: #58cc80;
+}
+.current .disc {
+  background: #13764c;
+  color: white;
+  box-shadow: 0 0 0 6px #c8f1d9;
+  border-color: white;
+  animation: arrive 0.5s ease both;
+}
+.wayLabel {
+  font-size: 16px;
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  line-height: 1.3;
+}
+.current .wayLabel {
+  padding: 11px;
+  background: #e9f9ef;
+  border-radius: 11px;
+}
+.academy .future {
+  opacity: 1;
+  color: #68797e;
+}
+.future small {
+  color: #728084;
+}
+.academy .mentorCard {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  color: var(--text);
+}
+.mentorCard span:nth-child(2) {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+}
+.lessonHead,
+.answers,
+.studyPage,
+.exercise,
+.audioTask,
+.lessonHead ~ .panel,
+.celebrate {
+  width: 100%;
+  max-width: 700px;
+  margin-inline: auto;
+}
+.lessonHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: center;
+}
+.lessonHead button {
+  min-width: 42px;
+  justify-content: center;
+}
+.lessonHead + .meter {
+  max-width: 700px;
+  margin: auto;
+}
+.academy .studyPage {
+  min-height: 300px;
+  animation: appear 0.24s ease;
+}
+.studyPage .cta {
+  margin-top: auto;
+}
+.academy .studyPage p,
+.academy .exercise p,
+blockquote {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #40504e;
+}
+.academy blockquote {
+  margin: 0;
+  padding: 12px 15px;
+  border-left: 3px solid var(--sky);
+  background: var(--blue);
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+.binary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.answers {
+  display: grid;
+  gap: 10px;
+}
+.tokens .choice {
+  flex: 0 1 auto;
+  width: auto;
+}
+.tokens span {
+  background: #eaf7ff;
+}
+.academy .blank {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid var(--green);
+}
+.academy .metrics {
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+}
+.metrics div {
+  display: grid;
+  justify-items: center;
+  background: #f3f8f6;
+  padding: 15px 4px;
+  border-radius: 14px;
+  color: #53635c;
+  font-size: 13px;
+  gap: 6px;
+}
+.metrics strong {
+  font-size: 19px;
+  color: var(--text);
+}
+.seal {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #d5f4df;
+  color: #14764c;
+}
+.seal,
+.reward,
+.rank,
+.correct {
+  animation: arrive 0.38s ease both;
+}
+.wrong {
+  animation: nudge 0.28s ease;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes nudge {
+  25%,
+  75% {
+    transform: translateX(3px);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+@media (min-width: 800px) {
+  .scene:has(.journey) {
+    display: grid;
+    grid-template-columns: minmax(270px, 0.8fr) minmax(370px, 1.2fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+  .scene:has(.journey) .switches {
+    grid-column: 1/-1;
+  }
+  .overview {
+    position: sticky;
+    top: 28px;
+  }
+  .hero {
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+  }
+  .heroCopy {
+    gap: 19px;
+  }
+  .scene:has(.hero) .cards {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .academy .cards {
+    grid-template-columns: 1fr;
+  }
+  .academy .course {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+  }
+  .course > .flex,
+  .course > .meter,
+  .course > small,
+  .course > h2 {
+    grid-column: 1/-1;
+  }
+  .course > strong {
+    justify-self: end;
+  }
+  .heroCopy,
+  .academy .banner > div {
+    width: 100%;
+    gap: 13px;
+  }
+  .heroCopy :is(h1, p),
+  .heroMeter {
+    width: 65%;
+  }
+  .heroCopy .cta {
+    margin-top: 8px;
+    width: 100%;
+  }
+  .summit {
+    width: 52%;
+    bottom: 61px;
+    right: -5%;
+    mask-image: linear-gradient(to bottom, #000 79%, transparent);
+  }
+  .heroCopy p {
+    font-size: 14px;
+  }
+  .academy .daily {
+    padding: 13px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .daily .flex {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .daily .flex svg:first-child {
+    width: 18px;
+    flex: none;
+  }
+  .daily .flex svg:last-child {
+    display: none;
+  }
+  .academy .dock button {
+    font-size: 11px;
+  }
+  .academy .waypoint {
+    gap: 12px;
+  }
+  .academy .wayLabel {
+    font-size: 14px;
+  }
+  .academy .panel {
+    padding: 16px;
+  }
+  .academy .daily {
+    padding: 12px;
+  }
+  .academy .banner p {
+    max-width: 100%;
+  }
+  .academy .logo {
+    font-size: 17px;
+    gap: 4px;
+  }
+  .academy .lineup {
+    gap: 5px;
+  }
+}
+@media (max-width: 370px) {
+  .academy .logo span {
+    display: none;
+  }
+  .academy .pill {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .academy .dock button {
+    font-size: 10px;
+  }
+  .levelTag {
+    display: none;
+  }
+  .academy .waypoint {
+    height: 118px;
+  }
+  .academy .cards .course {
+    display: flex;
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .academy *,
+  .academy *:before,
+  .academy *:after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.academy .flashCard {
+  background: var(--blue);
+  color: #245975;
+  padding: 44px 16px;
+  display: grid;
+  gap: 10px;
+}
+.flashCard:active h2 {
+  transform: rotateX(35deg);
+}
+
+.academy .daily {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow-wrap: normal;
+}
+.lessonHead + .meter,
+.celebrate .meter {
+  width: 100%;
+}
+.academy .course small,
+.academy .choice,
+.academy .daily b {
+  font-weight: 500;
+}
+.academy .heroCopy small {
+  font-weight: 700;
+}
+.academy .course strong {
+  font-size: 14px;
+}
+.academy .daily .flex {
+  font-weight: 600;
+}
+.academy .lessonHead small {
+  font-size: 13px;
+}
+.academy .overview h1 {
+  font-size: 23px;
+}
+.academy .celebrate .cta {
+  width: 100%;
+}
+@media (max-width: 370px) {
+  .academy .daily .flex {
+    font-size: 12px;
+  }
+  .daily .flex svg {
+    display: none;
+  }
+  .academy .daily {
+    padding: 11px;
+  }
+}
+
+.recap {
+  width: 100%;
+  text-align: left;
+}
+.recap summary {
+  padding: 12px;
+  background: var(--mint);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.recap div {
+  padding: 12px 0;
+}
+.recap pre {
+  max-height: 170px;
+  overflow: auto;
+}
+
+.academy .cards {
+  width: 100%;
+}
+.unitHeader h2 {
+  font-size: 17px;
+}
+.academy .hero .cta {
+  max-width: 100%;
+}
+.studyPage pre {
+  white-space: pre-wrap;
+}

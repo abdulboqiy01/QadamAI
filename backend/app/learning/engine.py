@@ -204,12 +204,14 @@ def record(data, c, lesson, step, correct, today):
         c["id"] == "frontend",
         lesson.get("project") and c["id"] in ("python", "frontend"),
     ]
-    data["badges"] = sorted(set(data["badges"]) | {i for i, v in enumerate(checks) if v})
+    data["badges"] = list(dict.fromkeys([*data["badges"], *(i for i, v in enumerate(checks) if v)]))
     return new
 
 
 def public_step(step):
     result = {k: v for k, v in step.items() if k not in ("key", "tests")}
+    if step.get("type") == "writing":
+        result["minWords"] = 25 if "because" in step["key"] else 10
     if "answers" in result:
         options = list(result["answers"])
         random.Random(step["q"]).shuffle(options)

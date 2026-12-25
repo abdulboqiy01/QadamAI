@@ -1,6 +1,7 @@
 import { call } from "../services/api";
 export type Step = {
   type: string;
+  minWords?: number;
   q: string;
   answers?: string[];
   starter?: string;
@@ -22,6 +23,7 @@ export type Course = {
   title: string;
   description: string;
   levels: string[];
+  units?: string[];
   starts: number[];
   lessons: Lesson[];
   quiz: Step[];
@@ -30,6 +32,7 @@ export type Course = {
 export type Progress = {
   step: number;
   errors: number;
+  responses?: Record<number, string>;
   done?: boolean;
   perfect?: boolean;
   draft?: string;
@@ -40,6 +43,7 @@ export type Profile = {
   active: string;
   progress: Record<string, Progress>;
   xp: number;
+  challengeXP: number;
   next: number | null;
   threshold: number;
   rank: string;
@@ -74,7 +78,8 @@ export type Action = (
   action: string,
   params?: Record<string, unknown>,
 ) => Promise<Result | undefined>;
-export const courses = () => call<Course[]>("GET", "/v1/learning/courses");
+export const courses = (lang = "ru") =>
+  call<Course[]>("GET", "/v1/learning/courses?lang=" + lang);
 export const profile = () => call<Profile>("GET", "/v1/learning/me");
 export const send = (data: unknown) =>
   call<Result>("POST", "/v1/learning/action", data);

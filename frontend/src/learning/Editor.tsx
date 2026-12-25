@@ -1,3 +1,4 @@
+import { useApp } from "../hooks/context";
 import CodeMirror from "@uiw/react-codemirror";
 import { python } from "@codemirror/lang-python";
 import { html } from "@codemirror/lang-html";
@@ -23,6 +24,7 @@ export default function Editor({
   loading: boolean;
   enabled: boolean;
 }) {
+  const { t } = useApp();
   const [preview, set] = useState(""),
     [visible, toggle] = useState(false);
   useEffect(() => {
@@ -38,7 +40,7 @@ export default function Editor({
         </button>
         {web && (
           <button className="soft" onClick={() => toggle(true)}>
-            Превью
+            {t("studyPreview")}
           </button>
         )}
         <button
@@ -48,7 +50,7 @@ export default function Editor({
             toggle(false);
           }}
         >
-          <RotateCcw /> Сбросить
+          <RotateCcw /> {t("studyReset")}
         </button>
       </div>
       <div className={"panes " + (visible ? "showPreview" : "")}>
@@ -64,7 +66,7 @@ export default function Editor({
         </div>
         {web && (
           <iframe
-            title="Изолированное превью"
+            title={t("studyPreview")}
             sandbox="allow-scripts"
             referrerPolicy="no-referrer"
             allow="camera 'none'; microphone 'none'; geolocation 'none'; clipboard-read 'none'; clipboard-write 'none'"
@@ -76,12 +78,10 @@ export default function Editor({
         (enabled ? (
           <button className="soft" disabled={loading} onClick={run}>
             <Play />
-            {loading ? "Выполняю…" : "Запустить Python"}
+            {loading ? "…" : t("studyRun")}
           </button>
         ) : (
-          <div className="notice">
-            Среда Python не подключена. Запуск и проверка недоступны.
-          </div>
+          <div className="notice">{t("studyOffline")}</div>
         ))}
     </div>
   );

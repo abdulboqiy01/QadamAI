@@ -28,7 +28,16 @@ async def execute(source: str):
             "-I",
             "-B",
             str(WORKER),
-            env={k: os.environ[k] for k in ("SystemRoot", "WINDIR") if k in os.environ},
+            env={
+                k: os.environ[k]
+                for k in (
+                    "SystemRoot",
+                    "WINDIR",
+                    "PROCESSOR_ARCHITECTURE",
+                    "PROCESSOR_ARCHITEW6432",
+                )
+                if k in os.environ
+            },
             stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.STDOUT,

@@ -227,3 +227,30 @@ async def test_keyboard_sync(flow):
     welcome(msg, "uz")
     (out,) = await send(t("goal", "en"))
     assert out.text.startswith(t("goal", "uz"))
+
+
+async def test_study_resume_and_replay(flow):
+    send, _, client, _, _ = flow
+    await send("/start")
+    await send("lang:en")
+    url = "/v1/learning/action"
+    for course in ("python", "english"):
+        assert (await client.post(url, json=dict(action="enroll", course=course))).is_success
+
+    async def answer(lesson, step, value):
+        return await client.post(
+            url, json=dict(action="submit", course="english", lesson=lesson, step=step, value=value)
+        )
+
+    assert (await answer("english-2", 0, "lend")).status_code == 403
+    assert not (await answer("english-1", 0, "is")).json()["ok"]
+    assert (await answer("english-1", 0, "am")).json()["ok"]
+    state = (await client.get("/v1/learning/me")).json()
+    assert state["progress"]["english-1"]["step"] == 1
+    assert state["progress"]["english-1"]["responses"] == {"0": "am"}
+    assert set(state["enrolled"]) == {"python", "english"}
+    r = (await answer("english-1", 1, "I|am|from|Tashkent")).json()
+    assert r["earned"] > 0 and r["state"]["progress"]["english-1"]["done"]
+    repeat = (await answer("english-1", 1, "I|am|from|Tashkent")).json()
+    assert not repeat.get("earned") and repeat["state"]["xp"] == r["state"]["xp"]
+    assert (await answer("english-2", 0, "lend")).json()["ok"]

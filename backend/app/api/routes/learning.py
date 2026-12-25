@@ -15,6 +15,7 @@ from app.core.time import to_local, utcnow
 from app.db.session import get_db
 from app.integrations.ai.base import ChatTurn
 from app.learning import engine as rules
+from app.learning.locale import RANKS, UNIT_TITLES, localized
 from app.models import Attempt, Award, Learner, Track
 from app.services.ai_service import get_ai_service
 from app.services.context import safe_json
@@ -52,17 +53,19 @@ def snapshot(data, day, lang="ru"):
         "today": day.isoformat(),
         "streak": current,
         "longest": longest,
-        "rank": rules.RANKS[level],
+        "rank": RANKS.get(lang, rules.RANKS)[level],
         "threshold": rules.LEVELS[level],
+        "challengeXP": rules.REWARDS["challenge"],
         "next": (rules.LEVELS + [None])[level + 1],
         "achievements": rules.badge_names(lang),
         "runner": IMAGE.is_file(),
     }
 
 
-def show(c):
+def show(c, lang="ru"):
     return {
         **c,
+        "units": UNIT_TITLES.get(c["id"], c["levels"]) if lang == "ru" else c["levels"],
         "quiz": [rules.public_step(q) for q in c["quiz"]],
         "lessons": [
             {**lesson, "steps": [rules.public_step(s) for s in lesson["steps"]]}
@@ -72,8 +75,11 @@ def show(c):
 
 
 @router.get("/courses")
-async def courses(db=Depends(get_db)):
-    return [show(c.content) for c in await db.scalars(select(Track).order_by(Track.id))]
+async def courses(db=Depends(get_db), lang: Literal["ru", "uz", "en"] = "ru"):
+    return [
+        show(localized(c.content, lang), lang)
+        for c in await db.scalars(select(Track).order_by(Track.id))
+    ]
 
 
 @router.get("/me")
@@ -106,7 +112,7 @@ async def action(req: Input, request: Request, db=Depends(get_db), user=Depends(
         track = await db.get(Track, req.course)
         if not track:
             raise not_found()
-        c = track.content
+        c = localized(track.content, user.language)
         cid = c["id"]
     if kind in ("run", "submit", "tutor", "draft"):
         lesson = next((lesson for lesson in c["lessons"] if lesson["id"] == req.lesson), None)
@@ -129,6 +135,8 @@ async def action(req: Input, request: Request, db=Depends(get_db), user=Depends(
                 level=data["enrolled"][cid],
                 lesson=lesson["name"],
                 exercise=step["q"],
+                concept=lesson["body"],
+                example=lesson["example"],
                 progress=sum(rules.done(data, x["id"]) for x in c["lessons"]),
                 mistakes=current.get("errors", 0),
                 previous_work=current.get("draft", ""),
@@ -224,6 +232,7 @@ async def action(req: Input, request: Request, db=Depends(get_db), user=Depends(
             if not p.get("done"):
                 rewards = rules.record(data, c, lesson, req.step, correct, day)
                 if correct:
+                    p.setdefault("responses", {})[str(req.step)] = req.value
                     p.pop("draft", None)
                 for reason, xp in rewards.items():
                     db.add(Award(user_id=uid, reason=reason, day=day, xp=xp))

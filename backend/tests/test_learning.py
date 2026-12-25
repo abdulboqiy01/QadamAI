@@ -83,3 +83,25 @@ async def test_real_python_and_limits():
 )
 async def test_check(kind, key, value, valid):
     assert (await rules.grade({"type": kind, "key": key}, value))[0] == valid
+
+
+@pytest.mark.parametrize("lang", ["ru", "en", "uz"])
+@pytest.mark.parametrize("course", COURSES, ids=lambda c: c["id"])
+async def test_localized_catalog(course, lang):
+    import re
+
+    from app.learning.locale import localized
+
+    c = localized(course, lang)
+    published = json.dumps(show(c, lang), ensure_ascii=False)
+    assert '"key":' not in published and '"tests":' not in published
+    if lang != "ru":
+        assert not re.search("[а-яА-Я]", published)
+    assert [s["id"] for s in c["lessons"]] == [s["id"] for s in course["lessons"]]
+    assert rules.assess(c, [q["key"] for q in c["quiz"]])["score"] == 100
+    for lesson in c["lessons"]:
+        for s in lesson["steps"]:
+            if s.get("answers"):
+                assert set(s["key"].split("|")) <= set(s["answers"])
+            if s["type"] not in ("python", "writing", "web"):
+                assert (await rules.grade(s, s["key"]))[0]

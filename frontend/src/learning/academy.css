@@ -136,8 +136,7 @@ body {
 .face,
 .tileicon,
 .choice b,
-.medals i,
-.node i {
+.medals i {
   display: grid;
   place-items: center;
   flex: none;
@@ -276,17 +275,6 @@ body {
   font-size: 15px;
   color: #396351;
 }
-.banner .buddy {
-  position: absolute;
-  width: 41%;
-  max-width: 240px;
-  bottom: 5%;
-  right: 0;
-}
-.buddy .float {
-  animation: float 4s ease-in-out infinite;
-  transform-origin: bottom center;
-}
 .academy .cta,
 .academy .soft {
   min-height: 46px;
@@ -323,34 +311,12 @@ body {
   padding: 18px;
   color: var(--text);
 }
-.daily,
 .cards,
 .medals,
 .panes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 13px;
-}
-.daily {
-  margin: 2px 0 9px;
-}
-.daily .panel {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
-  padding: 15px;
-  font-size: 15px;
-}
-.daily .panel > div {
-  flex: 1;
-}
-.daily small {
-  margin-top: 3px;
-}
-.daily .meter {
-  margin-top: 8px;
-  height: 7px;
 }
 .tileicon {
   background: var(--mint);
@@ -415,13 +381,6 @@ body {
 .english {
   --wash: #fff0e7;
   --ink: #c05c37;
-}
-.stamp {
-  width: 80px;
-  height: 68px;
-  background: var(--wash);
-  border-radius: 20px;
-  padding: 4px;
 }
 .tag,
 .course strong {
@@ -516,66 +475,6 @@ body {
 .scroll button {
   flex: none;
 }
-.road {
-  max-width: 550px;
-  width: 100%;
-  margin: auto;
-}
-.road h3 {
-  font-size: 14px;
-  text-align: center;
-  padding: 14px;
-  color: #24764f;
-  background: var(--mint);
-  border-radius: 16px;
-  margin: 10px 0;
-}
-.road > div {
-  position: relative;
-}
-.road .node {
-  display: flex;
-  align-items: center;
-  text-align: left;
-  gap: 18px;
-  min-height: 96px;
-  background: transparent;
-  color: #697b79;
-  opacity: 1;
-  width: 100%;
-  padding: 12px 6px;
-}
-.road > div:nth-child(4n + 2) .node,
-.road > div:nth-child(4n) .node {
-  padding-left: 10%;
-}
-.road > div:nth-child(4n + 3) .node {
-  padding-left: 18%;
-}
-.node i {
-  height: 58px;
-  width: 58px;
-  border-radius: 50%;
-  background: #edf1ef;
-  box-shadow: 0 5px #d9e2de;
-}
-.node.live i {
-  background: #48c178;
-  box-shadow:
-    0 5px #1d9655,
-    0 0 0 8px #d7f5e3;
-  color: white;
-  animation: float 3s ease-in-out infinite;
-}
-.node.passed i {
-  background: #ffcc52;
-  color: white;
-  box-shadow: 0 5px #e7a536;
-}
-.node.live,
-.node.passed {
-  color: var(--text);
-}
 .medals {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -655,9 +554,6 @@ body {
   cursor: pointer;
   font-weight: 800;
 }
-.tutor .buddy {
-  width: 62px;
-}
 .tutor p {
   white-space: pre-line;
 }
@@ -691,32 +587,10 @@ body {
   position: relative;
   overflow: hidden;
 }
-.celebrate .buddy {
-  width: 180px;
-}
 .reward {
   font-size: 34px;
   color: var(--green);
   animation: appear 0.6s ease;
-}
-.confetti {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.confetti i {
-  position: absolute;
-  width: 8px;
-  height: 14px;
-  top: -20px;
-  background: var(--sun);
-  animation: fall 1.6s linear both;
-}
-.confetti i:nth-child(3n) {
-  background: var(--grass);
-}
-.confetti i:nth-child(even) {
-  background: var(--coral);
 }
 .skeleton {
   height: 185px;
@@ -754,40 +628,17 @@ body {
 }
 @media (min-width: 760px) {
   .academy {
-    padding: 30px 32px 75px 140px;
-  }
-  .academy.preview {
-    padding-left: 40px;
-  }
-  .dock {
-    top: 0;
-    right: auto;
-    width: 102px;
-    flex-direction: column;
-    gap: 16px;
-    border-right: 1px solid var(--line);
-  }
-  .dock button {
-    width: 85px;
-    flex: 0 0 68px;
-    font-size: 13px;
+    padding-inline: 32px;
   }
   .banner {
     padding: 36px;
     min-height: 248px;
-  }
-  .banner .buddy {
-    right: 6%;
   }
   .scene {
     gap: 21px;
   }
   .cards .course {
     padding: 22px;
-  }
-  .stamp {
-    width: 102px;
-    height: 84px;
   }
   .course small {
     font-size: 15px;
@@ -808,44 +659,12 @@ body {
   .banner {
     padding: 18px;
   }
-  .banner .buddy {
-    right: 0;
-    bottom: 12%;
-  }
-  .cards,
-  .daily,
-  .medals {
-    gap: 10px;
-  }
-  .daily .panel {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 13px;
-    font-size: 14px;
-  }
-  .daily .panel > div {
-    width: 100%;
-  }
-  .daily .tileicon {
-    width: 32px;
-    height: 32px;
-    border-radius: 11px;
-  }
   .tileicon svg {
     width: 20px;
-  }
-  .daily small {
-    font-size: 12px;
   }
   .academy .course {
     padding: 13px;
     gap: 9px;
-  }
-  .stamp {
-    width: 62px;
-    height: 56px;
-    border-radius: 15px;
   }
   .tag {
     font-size: 10px;
